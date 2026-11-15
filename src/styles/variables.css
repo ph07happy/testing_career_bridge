@@ -1,0 +1,71 @@
+:root {
+  /* Brand Colors */
+  --primary-dark-blue: #086288;
+  --primary-hover: #064e6d;
+  --primary-light: #0d7ba9;
+  --secondary-blue: #4D8DBA;
+  --secondary-hover: #3d759d;
+  --light-blue: #97D7FF;
+  --light-blue-bg: #eaf5fc;
+  --light-blue-subtle: #f0f8ff;
+  --accent-cyan: #46FEFC;
+  --accent-cyan-hover: #22fbf9;
+  --accent-cyan-subtle: #e6ffff;
+
+  /* Neutrals */
+  --color-white: #ffffff;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-hover: #cbd5e1;
+  --color-text-main: #0f172a;
+  --color-text-muted: #475569;
+  --color-text-light: #64748b;
+  --color-text-white: #ffffff;
+
+  /* Feedback & Status */
+  --color-success: #10b981;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-warning: #f59e0b;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-error: #ef4444;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-info: #0284c7;
+  --color-info-bg: #f0f9ff;
+  --color-info-border: #bae6fd;
+
+  /* Typography */
+  --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(8, 98, 136, 0.08), 0 2px 4px -2px rgba(8, 98, 136, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(8, 98, 136, 0.1), 0 4px 6px -4px rgba(8, 98, 136, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(8, 98, 136, 0.12), 0 8px 10px -6px rgba(8, 98, 136, 0.04);
+  --shadow-glow: 0 0 20px rgba(70, 254, 252, 0.35);
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --container-max-width: 1200px;
+  --container-padding: 1.5rem;
+  --header-height: 72px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}

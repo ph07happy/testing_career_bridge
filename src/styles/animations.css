@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Animations — Career Bridge
+   Includes 24s Rotary Wheel Spin, About Curtain Reveal, and Logo Transitions
+   ========================================================================== */
+
+/* 1. Rotary Wheel Rotation (Strict Rule: 24s linear infinite, center center) */
+@keyframes rotaryWheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rotary-wheel-spin {
+  display: inline-block;
+  transform-origin: center center;
+  animation: rotaryWheelSpin 24s linear infinite;
+  will-change: transform;
+}
+
+/* 2. Logo Transition for Page Transitions (300ms - 700ms) */
+@keyframes logoTransitionGrow {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+.logo-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  animation: logoOverlayFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes logoOverlayFade {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+.logo-transition-img {
+  width: 140px;
+  height: auto;
+  animation: logoTransitionGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3. About Section Curtain Reveal */
+/* Vertical blocks descending from top and staggering, then lifting */
+.curtain-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.curtain-overlay-grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.curtain-bar {
+  flex: 1;
+  height: 100%;
+  background: linear-gradient(180deg, var(--primary-dark-blue) 0%, var(--secondary-blue) 100%);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.curtain-bar.active {
+  animation: curtainDropLift 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes curtainDropLift {
+  0% {
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+  45% {
+    transform-origin: top;
+    transform: scaleY(1);
+  }
+  55% {
+    transform-origin: bottom;
+    transform: scaleY(1);
+  }
+  100% {
+    transform-origin: bottom;
+    transform: scaleY(0);
+  }
+}
+
+/* Stagger delays for 5 bars */
+.curtain-bar:nth-child(1) { animation-delay: 0.05s; }
+.curtain-bar:nth-child(2) { animation-delay: 0.15s; }
+.curtain-bar:nth-child(3) { animation-delay: 0.25s; }
+.curtain-bar:nth-child(4) { animation-delay: 0.35s; }
+.curtain-bar:nth-child(5) { animation-delay: 0.45s; }
+
+/* 4. General Micro-interactions & UI Transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(70, 254, 252, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(70, 254, 252, 0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* 5. Accessibility — Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rotary-wheel-spin {
+    animation: none !important;
+  }
+
+  .logo-transition-overlay {
+    display: none !important;
+  }
+
+  .curtain-bar {
+    display: none !important;
+  }
+}

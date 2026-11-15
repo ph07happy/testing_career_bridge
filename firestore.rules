@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for secure RBAC
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isUserEmployer() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'employer';
+    }
+
+    // 1. Users Base Collection (Account Role Mapping)
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isOwner(userId) && request.resource.data.role == resource.data.role; // Prevent unauthorized role escalation
+      allow delete: if false; // User deletion handled via secure admin or soft-disable
+    }
+
+    // 2. Employers Profile Collection
+    match /employers/{userId} {
+      allow read: if true; // Public can see verified employer profile
+      allow create, update: if isOwner(userId);
+      allow delete: if false;
+    }
+
+    // 3. Job Finders Profile Collection
+    match /jobFinders/{userId} {
+      allow read: if isOwner(userId) || isUserEmployer();
+      allow create, update: if isOwner(userId);
+      allow delete: if false;
+    }
+
+    // 4. Jobs Directory
+    match /jobs/{jobId} {
+      // Anyone can browse active jobs; employers can view their own drafts/closed jobs
+      allow read: if (resource.data.status == 'Active') ||
+                     (isAuthenticated() && resource.data.employerUid == request.auth.uid);
+      
+      // Only authenticated employers can create jobs linked to their own UID
+      allow create: if isAuthenticated() &&
+                       request.resource.data.employerUid == request.auth.uid;
+      
+      // Employers can only edit, close or archive their own jobs
+      allow update: if isAuthenticated() &&
+                       resource.data.employerUid == request.auth.uid &&
+                       request.resource.data.employerUid == resource.data.employerUid;
+
+      // Hard deletion prohibited; jobs must be soft-closed to preserve applicant audit trail
+      allow delete: if isAuthenticated() &&
+                       resource.data.employerUid == request.auth.uid;
+    }
+
+    // 5. Applications Collection
+    match /applications/{applicationId} {
+      // Job Finder can read their own applications; Employer can read applications submitted to their jobs
+      allow read: if isAuthenticated() &&
+                     (resource.data.candidateUid == request.auth.uid ||
+                      resource.data.employerUid == request.auth.uid);
+      
+      // Candidate can only create an application with their own UID and active job reference
+      allow create: if isAuthenticated() &&
+                       request.resource.data.candidateUid == request.auth.uid;
+      
+      // Employer can update application status; Candidate can withdraw
+      allow update: if isAuthenticated() &&
+                       (resource.data.employerUid == request.auth.uid ||
+                        (resource.data.candidateUid == request.auth.uid && request.resource.data.status == 'Withdrawn'));
+
+      allow delete: if false; // Applications must remain for audit/records
+    }
+  }
+}

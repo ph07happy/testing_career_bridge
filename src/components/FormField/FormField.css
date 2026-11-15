@@ -1,0 +1,62 @@
+.form-field-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.15rem;
+  width: 100%;
+}
+
+.form-field-label {
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field-required-star {
+  color: var(--color-error);
+  font-weight: var(--font-weight-bold);
+}
+
+.field-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--color-text-light);
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle-btn:hover {
+  color: var(--primary-dark-blue);
+}
+
+.pr-10 {
+  padding-right: 2.75rem !important;
+}
+
+.field-hint-text {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+.field-error-text {
+  font-size: 0.8rem;
+  color: var(--color-error);
+  font-weight: var(--font-weight-medium);
+}

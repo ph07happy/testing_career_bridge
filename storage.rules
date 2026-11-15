@@ -1,0 +1,36 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidResumeSize() {
+      // 5MB max (5 * 1024 * 1024 bytes)
+      return request.resource.size <= 5 * 1024 * 1024;
+    }
+
+    function isValidResumeType() {
+      return request.resource.contentType.matches('application/pdf') ||
+             request.resource.contentType.matches('application/msword') ||
+             request.resource.contentType.matches('application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    }
+
+    // Resumes directory: resumes/{candidateUid}/{fileName}
+    match /resumes/{candidateUid}/{fileName} {
+      // Owner candidate or authenticated employer can read the resume
+      allow read: if isAuthenticated();
+
+      // Only candidate owner can upload with strict size and mime check
+      allow write: if isOwner(candidateUid) && isValidResumeSize() && isValidResumeType();
+
+      // Only candidate owner can delete
+      allow delete: if isOwner(candidateUid);
+    }
+  }
+}

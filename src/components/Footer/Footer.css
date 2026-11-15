@@ -1,0 +1,147 @@
+.footer-root {
+  background-color: #053b53;
+  color: var(--color-white);
+  padding: 3rem 0 1.5rem 0;
+  margin-top: auto;
+  border-top: 3px solid var(--secondary-blue);
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.footer-headline-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-headline {
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  color: var(--accent-cyan);
+  text-transform: lowercase;
+}
+
+.footer-content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 2.5rem;
+}
+
+.footer-about-col {
+  max-width: 440px;
+}
+
+.footer-title {
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--light-blue);
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.01em;
+}
+
+.footer-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.footer-desc strong {
+  color: var(--color-white);
+}
+
+.footer-desc-sm {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-links a {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+}
+
+/* Rounded rectangle pill for rotaract3011.org */
+.footer-rotaract-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(151, 215, 255, 0.12);
+  color: var(--light-blue) !important;
+  border: 1px solid rgba(151, 215, 255, 0.35);
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-normal);
+  text-decoration: none;
+}
+
+.footer-rotaract-pill:hover {
+  background-color: var(--accent-cyan);
+  color: var(--primary-dark-blue) !important;
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(70, 254, 252, 0.25);
+}
+
+.pill-arrow {
+  font-size: 1rem;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.footer-copyright {
+  margin: 0;
+}
+
+.footer-tagline {
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .footer-content-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-headline-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

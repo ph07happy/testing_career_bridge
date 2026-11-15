@@ -1,0 +1,32 @@
+.rotary-wheel-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.rotary-wheel-img {
+  display: block;
+  object-fit: contain;
+  /* Rotation parameters strictly per specification */
+  transform-origin: center center;
+  animation: rotaryWheelSpin 24s linear infinite;
+  will-change: transform;
+}
+
+@keyframes rotaryWheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotary-wheel-img {
+    animation: none !important;
+  }
+}

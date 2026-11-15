@@ -1,0 +1,141 @@
+.auth-popup-floating-wrapper {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1050;
+  width: 340px;
+  max-width: calc(100vw - 2rem);
+  box-shadow: 0 12px 36px -4px rgba(8, 98, 136, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.auth-popup-card {
+  background: var(--color-surface);
+  border: 1.5px solid var(--light-blue);
+  border-radius: var(--radius-xl);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.auth-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-popup-brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.auth-popup-subtitle {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--secondary-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.auth-popup-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-light);
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.auth-popup-close-btn:hover {
+  background-color: var(--color-border);
+  color: var(--color-text-main);
+}
+
+.auth-popup-heading {
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-dark-blue);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.auth-popup-text {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.auth-popup-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.4rem;
+}
+
+.auth-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+  text-align: left;
+}
+
+.employer-btn {
+  background-color: var(--primary-dark-blue);
+  color: var(--color-white);
+  border-color: var(--primary-dark-blue);
+}
+
+.employer-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.jobfinder-btn {
+  background-color: var(--light-blue-bg);
+  color: var(--primary-dark-blue);
+  border-color: var(--light-blue);
+}
+
+.jobfinder-btn:hover {
+  background-color: var(--light-blue);
+  color: var(--primary-dark-blue);
+  transform: translateY(-1px);
+}
+
+.register-btn {
+  background-color: transparent;
+  color: var(--secondary-blue);
+  border: 1px dashed var(--secondary-blue);
+}
+
+.register-btn:hover {
+  background-color: var(--light-blue-subtle);
+  border-style: solid;
+  color: var(--primary-dark-blue);
+}
+
+@media (max-width: 640px) {
+  .auth-popup-floating-wrapper {
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+  }
+}
