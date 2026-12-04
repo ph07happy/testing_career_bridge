@@ -10,6 +10,12 @@ service firebase.storage {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
+    function isEmployer() {
+      return isAuthenticated() &&
+             firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) &&
+             firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'employer';
+    }
+
     function isValidResumeSize() {
       // 5MB max (5 * 1024 * 1024 bytes)
       return request.resource.size <= 5 * 1024 * 1024;
@@ -23,14 +29,19 @@ service firebase.storage {
 
     // Resumes directory: resumes/{candidateUid}/{fileName}
     match /resumes/{candidateUid}/{fileName} {
-      // Owner candidate or authenticated employer can read the resume
-      allow read: if isAuthenticated();
+      // Only the applicant owner or verified employers can read resumes
+      allow read: if isOwner(candidateUid) || isEmployer();
 
-      // Only candidate owner can upload with strict size and mime check
+      // Only applicant owner can upload with strict size and mime check
       allow write: if isOwner(candidateUid) && isValidResumeSize() && isValidResumeType();
 
-      // Only candidate owner can delete
+      // Only applicant owner can delete
       allow delete: if isOwner(candidateUid);
+    }
+
+    // Explicit default deny for all other paths
+    match /{allPaths=**} {
+      allow read, write: if false;
     }
   }
 }

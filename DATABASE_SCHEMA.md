@@ -145,10 +145,10 @@ applications (Collection)
 | `candidateUid` | `string` | Yes | Foreign key to `jobFinders` collection | Authorizes candidate viewing |
 | `jobProfile` | `string` | Yes | Job title applied for | Denormalized display field |
 | `companyName` | `string` | Yes | Hiring organization name | Denormalized display field |
-| `candidateName` | `string` | Yes | Full applicant name | Sourced from seeker profile |
-| `email` | `string` | Yes | Applicant contact email | Sourced from seeker profile |
-| `mobile` | `string` | Yes | Applicant contact mobile | Sourced from seeker profile |
-| `skills` | `array<string>` | Yes | Candidate skills summary | Sourced from seeker profile |
+| `candidateName` | `string` | Yes | Full applicant name | Sourced from applicant profile |
+| `email` | `string` | Yes | Applicant contact email | Sourced from applicant profile |
+| `mobile` | `string` | Yes | Applicant contact mobile | Sourced from applicant profile |
+| `skills` | `array<string>` | Yes | Candidate skills summary | Sourced from applicant profile |
 | `portfolioUrl` | `string` | No | Candidate portfolio link | Validated external URL |
 | `linkedInUrl` | `string` | No | Candidate LinkedIn link | Validated external URL |
 | `resumeUrl` | `string` | Yes | Download URL for chosen resume | Secured Firebase Storage URL |

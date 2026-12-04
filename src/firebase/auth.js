@@ -8,10 +8,18 @@ import {
 } from 'firebase/auth';
 import { auth, isFirebaseConfigured } from './config';
 
-// Local storage key for development/demo fallback mode
+// Local storage key for development/demo fallback mode (disabled in production)
 const MOCK_AUTH_STORAGE_KEY = 'career_bridge_mock_user';
 
+const ensureAuthReadyInProd = () => {
+  if (import.meta.env.PROD && (!isFirebaseConfigured || !auth)) {
+    throw new Error('Authentication service is unavailable. Please try again later.');
+  }
+};
+
 export const signUpWithEmail = async (email, password) => {
+  ensureAuthReadyInProd();
+
   if (isFirebaseConfigured && auth) {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     // Send email verification link
@@ -23,7 +31,7 @@ export const signUpWithEmail = async (email, password) => {
     return userCredential.user;
   }
 
-  // Safe development fallback if Firebase project is not linked yet
+  // Development-only fallback when Firebase project is not linked locally
   const mockUser = {
     uid: `usr_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
     email,
@@ -35,6 +43,8 @@ export const signUpWithEmail = async (email, password) => {
 };
 
 export const signInWithEmail = async (email, password) => {
+  ensureAuthReadyInProd();
+
   if (isFirebaseConfigured && auth) {
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
     return userCredential.user;
@@ -48,7 +58,6 @@ export const signInWithEmail = async (email, password) => {
     }
   }
 
-  // Create or return demo authenticated session for the email
   const mockUser = {
     uid: `usr_${Math.random().toString(36).substring(2, 9)}`,
     email,
@@ -66,11 +75,23 @@ export const logOutUser = async () => {
 };
 
 export const sendPasswordReset = async (email) => {
+  ensureAuthReadyInProd();
+
   if (isFirebaseConfigured && auth) {
     await sendPasswordResetEmail(auth, email);
     return true;
   }
-  return true; // Gracefully simulates password reset dispatch
+  return true;
+};
+
+export const resendVerification = async () => {
+  ensureAuthReadyInProd();
+
+  if (isFirebaseConfigured && auth?.currentUser) {
+    await sendEmailVerification(auth.currentUser);
+    return true;
+  }
+  return false;
 };
 
 export const subscribeToAuth = (callback) => {
@@ -78,7 +99,11 @@ export const subscribeToAuth = (callback) => {
     return onAuthStateChanged(auth, callback);
   }
 
-  // Listen to mock storage in dev mode
+  if (import.meta.env.PROD) {
+    callback(null);
+    return () => {};
+  }
+
   const stored = localStorage.getItem(MOCK_AUTH_STORAGE_KEY);
   if (stored) {
     try {

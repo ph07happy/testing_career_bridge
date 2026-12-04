@@ -84,7 +84,7 @@ Set the first row (Row 1 Header) of your Google Sheet to:
  *
  * Responsibilities:
  * 1. Synchronizes job postings into Employer Google Sheet (1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec)
- * 2. Synchronizes candidate applications into Seeker Google Sheet (1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA)
+ * 2. Synchronizes candidate applications into Applicant Google Sheet (1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA)
  * 3. Sends confirmation emails via MailApp (Free Tier: 100 emails/day)
  */
 

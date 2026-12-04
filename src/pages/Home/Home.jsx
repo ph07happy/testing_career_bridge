@@ -153,7 +153,7 @@ export const Home = () => {
               ) : (
                 <button onClick={openAuthPopup} className="btn btn-outline btn-lg">
                   <Building2 size={18} />
-                  <span>Employer / Seeker Portal</span>
+                  <span>Employer / Applicant Portal</span>
                 </button>
               )}
             </div>
@@ -301,7 +301,7 @@ export const Home = () => {
                   </div>
                   <div>
                     <h5>Multi-Resume Management</h5>
-                    <p>Job Seekers can store up to 4 tailored resumes to target distinct corporate roles.</p>
+                    <p>Applicants can store up to 4 tailored resumes to target distinct corporate roles.</p>
                   </div>
                 </div>
 

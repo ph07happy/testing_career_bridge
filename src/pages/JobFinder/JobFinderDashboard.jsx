@@ -65,7 +65,7 @@ export const JobFinderDashboard = () => {
             <span>Aspiring Professional Portal</span>
           </div>
           <h2 className="welcome-title">
-            Hello, {userProfile?.name || currentUser?.displayName || 'Job Seeker'}!
+            Hello, {userProfile?.name || currentUser?.displayName || 'Applicant'}!
           </h2>
           <p className="welcome-subtitle">
             Track your submitted applications, inspect status movements, and discover openings posted recently.

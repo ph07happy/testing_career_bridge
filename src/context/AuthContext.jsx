@@ -28,8 +28,8 @@ export const AuthProvider = ({ children }) => {
             const empProfile = await getFirestoreDoc('employers', user.uid);
             setUserProfile(empProfile);
           } else if (userRole === USER_ROLES.JOB_FINDER) {
-            const seekerProfile = await getFirestoreDoc('jobFinders', user.uid);
-            setUserProfile(seekerProfile);
+            const applicantProfile = await getFirestoreDoc('jobFinders', user.uid);
+            setUserProfile(applicantProfile);
           } else {
             setUserProfile(null);
           }

@@ -99,8 +99,8 @@ export const authService = {
       createdAt: new Date().toISOString()
     });
 
-    // 4. Seeker profile in 'jobFinders'
-    const seekerProfile = {
+    // 4. Applicant profile in 'jobFinders'
+    const applicantProfile = {
       uid: user.uid,
       name: sanitizeInput(name),
       mobile: sanitizeInput(mobile),
@@ -116,9 +116,9 @@ export const authService = {
       totalApplications: 0,
       createdAt: new Date().toISOString()
     };
-    await setFirestoreDoc('jobFinders', user.uid, seekerProfile);
+    await setFirestoreDoc('jobFinders', user.uid, applicantProfile);
 
-    return { user, profile: seekerProfile, role: USER_ROLES.JOB_FINDER };
+    return { user, profile: applicantProfile, role: USER_ROLES.JOB_FINDER };
   },
 
   /**

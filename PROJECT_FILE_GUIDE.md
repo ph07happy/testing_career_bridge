@@ -171,7 +171,7 @@ This guide documents every important source and configuration file within the Ca
 #### `src/services/authService.js`
 - **Extension**: `.js` (JavaScript)
 - **Controlled Section**: User Identity Management
-- **Responsibilities**: Manages registration of employers and seekers, validates complex passwords, synchronizes role records, and signs out users.
+- **Responsibilities**: Manages registration of employers and applicants, validates complex passwords, synchronizes role records, and signs out users.
 
 #### `src/services/jobService.js`
 - **Extension**: `.js` (JavaScript)

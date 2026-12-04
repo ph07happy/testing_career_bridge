@@ -25,7 +25,7 @@ Build Recovery: Active & Persisted (Refer to `BUILD_STATE.md`)
 | Phase 11: Employer Dashboard | [x] COMPLETED | Job counts, statistics, quick actions |
 | Phase 12: Job Posting | [x] COMPLETED | JOB-XXXXXXXX generator, Firestore save, Sheets sync |
 | Phase 13: Job Management | [x] COMPLETED | Edit, soft-close, archive, applications overview |
-| Phase 14: Job Finder Registration | [x] COMPLETED | Registration, student/seeker onboarding |
+| Phase 14: Job Finder Registration | [x] COMPLETED | Registration, student/applicant onboarding |
 | Phase 15: Job Finder Profile | [x] COMPLETED | Education history, skills, links |
 | Phase 16: Resume Management | [x] COMPLETED | Up to 4 resumes, Firebase Storage, PDF/DOC/DOCX check |
 | Phase 17: Job Browsing | [x] COMPLETED | Public/authenticated job directory, filters, search |
