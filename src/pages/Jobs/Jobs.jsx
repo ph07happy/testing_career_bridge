@@ -72,7 +72,8 @@ export const Jobs = () => {
         mobile: userProfile?.mobile,
         skills: userProfile?.skills,
         portfolioUrl: userProfile?.portfolioUrl,
-        linkedInUrl: userProfile?.linkedInUrl
+        linkedInUrl: userProfile?.linkedInUrl,
+        githubUrl: userProfile?.githubUrl
       });
 
       try {

@@ -7,6 +7,8 @@ import { formatDate } from '../../utils/formatters';
 import Loader from '../../components/Loader/Loader';
 import Modal from '../../components/Modal/Modal';
 import FormField from '../../components/FormField/FormField';
+import SkillsInput from '../../components/SkillsInput/SkillsInput';
+import { DEFAULT_SKILL_SUGGESTIONS } from '../../utils/constants';
 import { useToast } from '../../components/Toast/Toast';
 import {
   Briefcase,
@@ -355,11 +357,13 @@ export const MyJobs = () => {
             />
           </div>
 
-          <FormField
-            label="Skills (Comma Separated)"
+          <SkillsInput
+            label="Prerequisite Skills"
             name="skills"
             value={editFormData.skills}
             onChange={(e) => setEditFormData({ ...editFormData, skills: e.target.value })}
+            suggestions={DEFAULT_SKILL_SUGGESTIONS}
+            suggestionsTitle="Suggested Skills"
             required
           />
 

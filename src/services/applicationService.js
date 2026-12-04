@@ -68,6 +68,7 @@ export const applicationService = {
       skills: applicationData.skills || candidateProfile?.skills || [],
       portfolioUrl: applicationData.portfolioUrl || candidateProfile?.portfolioUrl || '',
       linkedInUrl: applicationData.linkedInUrl || candidateProfile?.linkedInUrl || '',
+      githubUrl: applicationData.githubUrl || candidateProfile?.githubUrl || '',
       resumeUrl: selectedResume.downloadUrl,
       resumeName: selectedResume.fileName || 'Resume.pdf',
       status: APPLICATION_STATUS.APPLIED,
@@ -177,6 +178,7 @@ export const applicationService = {
       'Skills',
       'Portfolio URL',
       'LinkedIn URL',
+      'GitHub URL',
       'Resume URL',
       'Status',
       'Applied Date'
@@ -192,6 +194,7 @@ export const applicationService = {
       `"${(Array.isArray(app.skills) ? app.skills.join(', ') : app.skills || '').replace(/"/g, '""')}"`,
       `"${app.portfolioUrl || ''}"`,
       `"${app.linkedInUrl || ''}"`,
+      `"${app.githubUrl || ''}"`,
       `"${app.resumeUrl || ''}"`,
       `"${app.status || ''}"`,
       `"${app.createdAt || ''}"`

@@ -147,6 +147,25 @@ export const AuthProvider = ({ children }) => {
     setSessionRemainingSeconds(null);
   }, []);
 
+  const deleteAccount = useCallback(
+    async (password = '') => {
+      if (!currentUser?.uid) throw new Error('Not signed in');
+      await authService.deleteAccount({
+        uid: currentUser.uid,
+        role,
+        userProfile,
+        password
+      });
+      setCurrentUser(null);
+      setUserProfile(null);
+      setRole(null);
+      setSessionExpiresAt(null);
+      setSessionRemainingSeconds(null);
+      return true;
+    },
+    [currentUser, role, userProfile]
+  );
+
   // 24-hour live countdown & auto-expiry enforcement
   useEffect(() => {
     if (!currentUser || !sessionExpiresAt) {
@@ -244,6 +263,7 @@ export const AuthProvider = ({ children }) => {
     registerApplicant,
     completeAccountSetup,
     logout,
+    deleteAccount,
     refreshProfile
   };
 

@@ -135,6 +135,40 @@ export const jobService = {
   },
 
   /**
+   * Aggregates prerequisite skills requested across employer job postings,
+   * ranked by demand so applicants see relevant skill suggestions.
+   */
+  async getSuggestedSkills() {
+    const activeJobs = await this.getActiveJobs();
+    const skillMap = new Map();
+
+    activeJobs.forEach((job) => {
+      const jobSkills = Array.isArray(job.skills)
+        ? job.skills
+        : typeof job.skills === 'string'
+        ? job.skills.split(',').map((s) => s.trim()).filter(Boolean)
+        : [];
+
+      jobSkills.forEach((rawSkill) => {
+        const clean = String(rawSkill || '').trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        const existing = skillMap.get(key);
+        if (existing) {
+          existing.count += 1;
+        } else {
+          skillMap.set(key, { name: clean, count: 1, fromEmployers: true });
+        }
+      });
+    });
+
+    return Array.from(skillMap.values()).sort((a, b) => {
+      if (b.count !== a.count) return b.count - a.count;
+      return a.name.localeCompare(b.name);
+    });
+  },
+
+  /**
    * Fetches jobs created by a specific employer
    */
   async getEmployerJobs(employerUid) {

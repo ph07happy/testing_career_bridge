@@ -27,6 +27,17 @@ service firebase.storage {
              request.resource.contentType.matches('application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     }
 
+    function isValidProfilePicSize() {
+      // 2MB max (2 * 1024 * 1024 bytes)
+      return request.resource.size <= 2 * 1024 * 1024;
+    }
+
+    function isValidProfilePicType() {
+      return request.resource.contentType.matches('image/jpeg') ||
+             request.resource.contentType.matches('image/png') ||
+             request.resource.contentType.matches('image/webp');
+    }
+
     // Resumes directory: resumes/{candidateUid}/{fileName}
     match /resumes/{candidateUid}/{fileName} {
       // Only the applicant owner or verified employers can read resumes
@@ -37,6 +48,13 @@ service firebase.storage {
 
       // Only applicant owner can delete
       allow delete: if isOwner(candidateUid);
+    }
+
+    // Profile pictures directory: profile_pics/{role}/{userId}/{fileName}
+    match /profile_pics/{role}/{userId}/{fileName} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(userId) && isValidProfilePicSize() && isValidProfilePicType();
+      allow delete: if isOwner(userId);
     }
 
     // Explicit default deny for all other paths

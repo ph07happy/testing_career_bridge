@@ -7,7 +7,10 @@ import {
   applyActionCode,
   verifyPasswordResetCode,
   confirmPasswordReset,
-  onAuthStateChanged
+  onAuthStateChanged,
+  deleteUser,
+  reauthenticateWithCredential,
+  EmailAuthProvider
 } from 'firebase/auth';
 import { auth, isFirebaseConfigured } from './config';
 
@@ -114,6 +117,29 @@ export const logOutUser = async () => {
   }
   localStorage.removeItem(MOCK_AUTH_STORAGE_KEY);
   clearSessionExpiry();
+};
+
+export const reauthenticateCurrentUser = async (password) => {
+  ensureAuthReadyInProd();
+  if (isFirebaseConfigured && auth?.currentUser) {
+    if (!password) {
+      throw new Error('Please enter your current password to confirm account deletion.');
+    }
+    const credential = EmailAuthProvider.credential(auth.currentUser.email, password);
+    await reauthenticateWithCredential(auth.currentUser, credential);
+    return true;
+  }
+  return true;
+};
+
+export const deleteCurrentAuthUser = async () => {
+  ensureAuthReadyInProd();
+  if (isFirebaseConfigured && auth?.currentUser) {
+    await deleteUser(auth.currentUser);
+  }
+  localStorage.removeItem(MOCK_AUTH_STORAGE_KEY);
+  clearSessionExpiry();
+  return true;
 };
 
 export const sendPasswordReset = async (email) => {

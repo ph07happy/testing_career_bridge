@@ -2,8 +2,11 @@ import React, { useState } from 'react';
 import useAuth from '../../hooks/useAuth';
 import { profileService } from '../../services/profileService';
 import FormField from '../../components/FormField/FormField';
+import ProfilePictureUploader from '../../components/ProfilePictureUploader/ProfilePictureUploader';
 import { useToast } from '../../components/Toast/Toast';
-import { Building2, Save } from 'lucide-react';
+import { validateUrl } from '../../utils/validators';
+import { USER_ROLES } from '../../utils/constants';
+import { Save } from 'lucide-react';
 import './Employer.css';
 
 export const EmployerProfile = () => {
@@ -12,11 +15,48 @@ export const EmployerProfile = () => {
     name: userProfile?.name || currentUser?.displayName || '',
     firmName: userProfile?.firmName || '',
     mobile: userProfile?.mobile || '',
-    linkedIn: userProfile?.linkedIn || ''
+    linkedIn: userProfile?.linkedIn || '',
+    githubUrl: userProfile?.githubUrl || ''
   });
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
+  const [uploadingPic, setUploadingPic] = useState(false);
   const toast = useToast();
+
+  const handleProfilePicUpload = async (file) => {
+    try {
+      setUploadingPic(true);
+      await profileService.uploadProfilePicture(
+        USER_ROLES.EMPLOYER,
+        currentUser.uid,
+        file,
+        userProfile
+      );
+      await refreshProfile();
+      toast.success('Profile picture updated successfully.');
+    } catch (err) {
+      toast.error(err.message || 'Failed to upload profile picture.');
+    } finally {
+      setUploadingPic(false);
+    }
+  };
+
+  const handleProfilePicRemove = async () => {
+    try {
+      setUploadingPic(true);
+      await profileService.removeProfilePicture(
+        USER_ROLES.EMPLOYER,
+        currentUser.uid,
+        userProfile
+      );
+      await refreshProfile();
+      toast.success('Profile picture removed.');
+    } catch (err) {
+      toast.error(err.message || 'Failed to remove profile picture.');
+    } finally {
+      setUploadingPic(false);
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -35,6 +75,13 @@ export const EmployerProfile = () => {
     if (!formData.firmName.trim()) {
       setErrors({ firmName: 'Firm Name is required' });
       return;
+    }
+    if (formData.githubUrl && formData.githubUrl.trim()) {
+      const ghErr = validateUrl(formData.githubUrl, 'GitHub Profile URL', false);
+      if (ghErr) {
+        setErrors({ githubUrl: ghErr });
+        return;
+      }
     }
 
     try {
@@ -62,6 +109,15 @@ export const EmployerProfile = () => {
 
       <div className="card" style={{ maxWidth: '640px' }}>
         <form onSubmit={handleSubmit} noValidate>
+          <ProfilePictureUploader
+            name={formData.name || formData.firmName || currentUser?.email}
+            profilePicUrl={userProfile?.profilePicUrl || ''}
+            onUpload={handleProfilePicUpload}
+            onRemove={handleProfilePicRemove}
+            uploading={uploadingPic}
+            title="Representative / Company Avatar"
+          />
+
           <FormField
             label="Representative / Recruiter Name"
             name="name"
@@ -98,6 +154,17 @@ export const EmployerProfile = () => {
             onChange={handleChange}
             required
             error={errors.linkedIn}
+          />
+
+          <FormField
+            label="GitHub Profile / Organization URL"
+            name="githubUrl"
+            type="url"
+            placeholder="https://github.com/organization"
+            value={formData.githubUrl}
+            onChange={handleChange}
+            error={errors.githubUrl}
+            hint="Optional: share your company or personal GitHub profile"
           />
 
           <div className="form-group">

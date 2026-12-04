@@ -3,7 +3,7 @@ import useAuth from '../../hooks/useAuth';
 import { profileService } from '../../services/profileService';
 import { useToast } from '../../components/Toast/Toast';
 import { formatDate } from '../../utils/formatters';
-import { RESUME_CONFIG } from '../../utils/constants';
+import { RESUME_CONFIG, STORAGE_CONFIG } from '../../utils/constants';
 import Modal from '../../components/Modal/Modal';
 import {
   FileText,
@@ -44,7 +44,10 @@ export const Resumes = () => {
 
     try {
       setUploading(true);
-      await profileService.uploadCandidateResume(currentUser.uid, selectedFile, resumes);
+      await profileService.uploadCandidateResume(currentUser.uid, selectedFile, resumes, {
+        userName: userProfile?.name || currentUser?.displayName || 'Applicant',
+        driveFolderId: userProfile?.driveFolderId || ''
+      });
       await refreshProfile();
       toast.success(`Resume "${selectedFile.name}" uploaded successfully!`);
       setSelectedFile(null);
@@ -87,6 +90,9 @@ export const Resumes = () => {
           <h2 className="section-title">Resume &amp; CV Management</h2>
           <p className="section-subtitle">
             Store up to <strong>4 tailored resumes</strong> to target distinct vocational avenues across District 3011.
+            {STORAGE_CONFIG.PROVIDER === 'gdrive' && (
+              <> Files are saved in your dedicated <code>applicant/</code> subfolder in temporary Google Drive storage.</>
+            )}
           </p>
         </div>
       </div>

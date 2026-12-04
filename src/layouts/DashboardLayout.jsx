@@ -37,7 +37,15 @@ export const DashboardLayout = () => {
         <aside className="dashboard-sidebar" aria-label="Dashboard Navigation">
           <div className="sidebar-profile-card">
             <div className="sidebar-avatar">
-              {(userProfile?.name || currentUser?.email || 'U')[0].toUpperCase()}
+              {userProfile?.profilePicUrl ? (
+                <img
+                  src={userProfile.profilePicUrl}
+                  alt={userProfile?.name || 'Profile'}
+                  className="sidebar-avatar-img"
+                />
+              ) : (
+                (userProfile?.name || currentUser?.email || 'U')[0].toUpperCase()
+              )}
             </div>
             <div className="sidebar-user-meta">
               <span className="sidebar-user-name">

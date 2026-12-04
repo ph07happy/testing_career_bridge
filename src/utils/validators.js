@@ -1,4 +1,4 @@
-import { PASSWORD_REGEX, EMAIL_REGEX, PHONE_REGEX, URL_REGEX, RESUME_CONFIG } from './constants';
+import { PASSWORD_REGEX, EMAIL_REGEX, PHONE_REGEX, URL_REGEX, RESUME_CONFIG, PROFILE_PIC_CONFIG } from './constants';
 
 export const validatePassword = (password = '') => {
   const errors = [];
@@ -69,6 +69,25 @@ export const validateFile = (file) => {
 
   if (file.size > RESUME_CONFIG.MAX_SIZE_BYTES) {
     return `File size exceeds the ${RESUME_CONFIG.MAX_SIZE_LABEL} limit`;
+  }
+
+  return null;
+};
+
+export const validateImageFile = (file) => {
+  if (!file) return 'Please choose an image file to upload';
+
+  const ext = '.' + file.name.split('.').pop().toLowerCase();
+  if (!PROFILE_PIC_CONFIG.ALLOWED_EXTENSIONS.includes(ext)) {
+    return `Only ${PROFILE_PIC_CONFIG.ALLOWED_EXTENSIONS.join(', ')} images are allowed`;
+  }
+
+  if (file.type && !PROFILE_PIC_CONFIG.ALLOWED_MIME_TYPES.includes(file.type)) {
+    return 'Invalid image type. Only JPG, PNG, and WEBP images are permitted';
+  }
+
+  if (file.size > PROFILE_PIC_CONFIG.MAX_SIZE_BYTES) {
+    return `Image size exceeds the ${PROFILE_PIC_CONFIG.MAX_SIZE_LABEL} limit`;
   }
 
   return null;

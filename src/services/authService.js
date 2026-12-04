@@ -2,9 +2,17 @@ import {
   signUpWithEmail,
   signInWithEmail,
   logOutUser,
-  sendPasswordReset
+  sendPasswordReset,
+  reauthenticateCurrentUser,
+  deleteCurrentAuthUser
 } from '../firebase/auth';
-import { setFirestoreDoc, getFirestoreDoc } from '../firebase/firestore';
+import {
+  setFirestoreDoc,
+  getFirestoreDoc,
+  queryFirestoreDocs,
+  deleteFirestoreDoc
+} from '../firebase/firestore';
+import { deleteUserStorage } from '../firebase/storage';
 import { USER_ROLES } from '../utils/constants';
 import { validatePassword, validateEmail, validatePhone, validateUrl } from '../utils/validators';
 import { sanitizeInput } from '../utils/security';
@@ -56,6 +64,11 @@ export const authService = {
       mobile: sanitizeInput(mobile),
       email: email.trim().toLowerCase(),
       linkedIn: linkedIn.trim(),
+      githubUrl: '',
+      profilePicUrl: '',
+      profilePicFileId: '',
+      profilePicStoragePath: '',
+      driveFolderId: '',
       totalJobsPosted: 0,
       activeJobs: 0,
       createdAt: new Date().toISOString()
@@ -108,6 +121,11 @@ export const authService = {
       skills: [],
       portfolioUrl: '',
       linkedInUrl: '',
+      githubUrl: '',
+      profilePicUrl: '',
+      profilePicFileId: '',
+      profilePicStoragePath: '',
+      driveFolderId: '',
       resumes: [], // Up to 4 resumes
       secondaryPassingYear: '',
       seniorSecondaryPassingYear: '',
@@ -262,5 +280,56 @@ export const authService = {
    */
   async logout() {
     await logOutUser();
+  },
+
+  /**
+   * Permanently deletes user account, database records, and storage/Google Drive folder to free up space
+   */
+  async deleteAccount({ uid, role, userProfile, password }) {
+    if (!uid) throw new Error('User session not found.');
+
+    // 1. Re-authenticate first so invalid password aborts before deleting data
+    await reauthenticateCurrentUser(password);
+
+    // 2. Delete uploaded files and user folder in Google Drive / Firebase Storage
+    await deleteUserStorage({ role, uid, userProfile });
+
+    // 3. Delete dependent Firestore records BEFORE removing /users/{uid} (rules depend on role doc)
+    if (role === USER_ROLES.EMPLOYER) {
+      const [employerJobs, employerApps] = await Promise.all([
+        queryFirestoreDocs('jobs', [['employerUid', '==', uid]]).catch(() => []),
+        queryFirestoreDocs('applications', [['employerUid', '==', uid]]).catch(() => [])
+      ]);
+
+      await Promise.all(
+        employerApps.map((app) =>
+          deleteFirestoreDoc('applications', app.applicationId || app.id).catch(() => {})
+        )
+      );
+      await Promise.all(
+        employerJobs.map((job) =>
+          deleteFirestoreDoc('jobs', job.jobId || job.id).catch(() => {})
+        )
+      );
+      await deleteFirestoreDoc('employers', uid).catch(() => {});
+    } else {
+      const candidateApps = await queryFirestoreDocs('applications', [
+        ['candidateUid', '==', uid]
+      ]).catch(() => []);
+
+      await Promise.all(
+        candidateApps.map((app) =>
+          deleteFirestoreDoc('applications', app.applicationId || app.id).catch(() => {})
+        )
+      );
+      await deleteFirestoreDoc('applicants', uid).catch(() => {});
+    }
+
+    // 4. Delete base /users/{uid} record
+    await deleteFirestoreDoc('users', uid).catch(() => {});
+
+    // 5. Delete Firebase Auth account & clear local session
+    await deleteCurrentAuthUser();
+    return true;
   }
 };

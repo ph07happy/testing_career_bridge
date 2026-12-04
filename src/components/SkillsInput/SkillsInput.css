@@ -1,0 +1,190 @@
+.skills-input-wrapper {
+  position: relative;
+}
+
+.skills-box {
+  position: relative;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.skills-box.is-focused {
+  border-color: var(--secondary-blue);
+  box-shadow: 0 0 0 3px rgba(8, 98, 136, 0.12);
+}
+
+.skills-box.has-error {
+  border-color: var(--color-error);
+}
+
+.skills-selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--primary-dark-blue);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-medium);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.skill-tag-remove {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skill-tag-remove:hover {
+  color: #ffffff;
+}
+
+.skills-draft-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skills-draft-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--color-text-main);
+  background: transparent;
+  min-width: 140px;
+}
+
+.skills-add-inline-btn {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+}
+
+.skills-autocomplete-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 30;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.skills-autocomplete-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 0.88rem;
+  color: var(--color-text-main);
+  cursor: pointer;
+}
+
+.skills-autocomplete-option:hover {
+  background-color: var(--light-blue-bg);
+  color: var(--primary-dark-blue);
+}
+
+.skill-demand-badge {
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--secondary-blue);
+  background-color: var(--light-blue-bg);
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-full);
+}
+
+.skills-suggestions-panel {
+  margin-top: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  background-color: #f8fafc;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.skills-suggestions-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--primary-dark-blue);
+  margin-bottom: 0.55rem;
+}
+
+.skills-suggestions-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-suggestion-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-text-main);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.skill-suggestion-chip:hover {
+  border-color: var(--secondary-blue);
+  background-color: var(--light-blue-bg);
+  color: var(--primary-dark-blue);
+}
+
+.skill-suggestion-chip.is-employer-skill {
+  border-color: var(--light-blue);
+  background-color: #f0f8ff;
+  color: var(--primary-dark-blue);
+}
+
+.skill-chip-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--secondary-blue);
+  background-color: rgba(8, 98, 136, 0.1);
+  padding: 0.06rem 0.35rem;
+  border-radius: var(--radius-full);
+}
+
+.skills-suggestions-loading,
+.skills-suggestions-empty {
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+}

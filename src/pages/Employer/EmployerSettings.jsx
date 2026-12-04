@@ -2,7 +2,8 @@ import React from 'react';
 import useAuth from '../../hooks/useAuth';
 import { useToast } from '../../components/Toast/Toast';
 import { authService } from '../../services/authService';
-import { Shield, KeyRound, ExternalLink } from 'lucide-react';
+import DeleteAccountSection from '../../components/DeleteAccountSection/DeleteAccountSection';
+import { Shield, KeyRound } from 'lucide-react';
 import './Employer.css';
 
 export const EmployerSettings = () => {
@@ -57,6 +58,11 @@ export const EmployerSettings = () => {
             All operations are executed via secure Google Apps Script without exposing any Google service credentials.
           </p>
         </div>
+
+        <DeleteAccountSection
+          roleLabel="Employer"
+          spaceSummary="Permanently deletes your company profile, posted jobs, associated application records, uploaded profile picture, and your storage folder to free up space."
+        />
       </div>
     </div>
   );

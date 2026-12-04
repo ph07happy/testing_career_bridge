@@ -1,8 +1,12 @@
-# Google Sheets & Google Apps Script Setup Guide
+# Google Sheets, Drive & Apps Script Setup Guide
 
 ## Career Bridge — Rotaract District 3011
 
-This document provides complete, copy-paste ready instructions for connecting the Career Bridge application with **Google Sheets** using **Google Apps Script** on the 100% free tier.
+This document provides complete instructions for connecting the Career Bridge application with **Google Sheets**, **Google Drive (temporary file storage)**, and **Gmail** using **Google Apps Script** on the 100% free tier.
+
+> [!NOTE]
+> The full production script is also saved in [`google-apps-script/Code.gs`](./google-apps-script/Code.gs).
+> Temporary Drive Root Folder ID: `1LC6KgAnd310q_nQZEdejDa8vKLgummS1` (auto-creates `applicant/` and `employer/` folders and per-user sub-folders).
 
 ---
 

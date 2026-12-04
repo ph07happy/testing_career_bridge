@@ -2,7 +2,8 @@ import React from 'react';
 import useAuth from '../../hooks/useAuth';
 import { useToast } from '../../components/Toast/Toast';
 import { authService } from '../../services/authService';
-import { KeyRound, Shield, FileSpreadsheet } from 'lucide-react';
+import DeleteAccountSection from '../../components/DeleteAccountSection/DeleteAccountSection';
+import { KeyRound, FileSpreadsheet } from 'lucide-react';
 import './Applicant.css';
 
 export const ApplicantSettings = () => {
@@ -57,6 +58,11 @@ export const ApplicantSettings = () => {
             Passwords and private authentication tokens are strictly excluded from all spreadsheet synchronization.
           </p>
         </div>
+
+        <DeleteAccountSection
+          roleLabel="Applicant"
+          spaceSummary="Permanently deletes your candidate profile, submitted applications, all uploaded resumes, your profile picture, and your storage folder to free up space."
+        />
       </div>
     </div>
   );

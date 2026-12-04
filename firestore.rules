@@ -39,21 +39,21 @@ service cloud.firestore {
                        request.resource.data.uid == resource.data.uid &&
                        (request.resource.data.role == resource.data.role ||
                         (resource.data.role == 'jobFinder' && request.resource.data.role == 'applicant')); // Allow legacy role migration only
-      allow delete: if false;
+      allow delete: if isOwner(userId);
     }
 
     // 2. Employers Profile Collection
     match /employers/{userId} {
       allow read: if isOwner(userId);
       allow create, update: if isOwner(userId) && isUserEmployer();
-      allow delete: if false;
+      allow delete: if isOwner(userId);
     }
 
     // 3. Applicants Profile Collection
     match /applicants/{userId} {
       allow read: if isOwner(userId);
       allow create, update: if isOwner(userId) && isUserApplicant();
-      allow delete: if false;
+      allow delete: if isOwner(userId);
     }
 
     // 4. Jobs Directory
@@ -102,7 +102,10 @@ service cloud.firestore {
                        ((isUserEmployer() && resource.data.employerUid == request.auth.uid) ||
                         (isUserApplicant() && resource.data.candidateUid == request.auth.uid && request.resource.data.status == 'Withdrawn'));
 
-      allow delete: if false; // Applications must remain for audit/records
+      // Applicant or Job Owner Employer can delete on account removal to free up space
+      allow delete: if isAuthenticated() &&
+                       (resource.data.candidateUid == request.auth.uid ||
+                        (isUserEmployer() && resource.data.employerUid == request.auth.uid));
     }
 
     // Explicit default deny for any other path (including /admin or undocumented collections)

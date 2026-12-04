@@ -36,6 +36,43 @@ export const RESUME_CONFIG = {
   ]
 };
 
+export const PROFILE_PIC_CONFIG = {
+  MAX_SIZE_BYTES: 2 * 1024 * 1024, // 2MB limit for profile pictures
+  MAX_SIZE_LABEL: '2 MB',
+  ALLOWED_EXTENSIONS: ['.jpg', '.jpeg', '.png', '.webp'],
+  ALLOWED_MIME_TYPES: ['image/jpeg', 'image/png', 'image/webp']
+};
+
+export const STORAGE_CONFIG = {
+  // Temporary storage provider ('gdrive') until Firebase Storage is activated ('firebase')
+  PROVIDER: import.meta.env.VITE_STORAGE_PROVIDER || 'gdrive',
+  GOOGLE_DRIVE_ROOT_FOLDER_ID:
+    import.meta.env.VITE_GOOGLE_DRIVE_ROOT_FOLDER_ID || '1LC6KgAnd310q_nQZEdejDa8vKLgummS1',
+  ROLE_FOLDERS: {
+    APPLICANT: 'applicant',
+    EMPLOYER: 'employer'
+  }
+};
+
+export const DEFAULT_SKILL_SUGGESTIONS = [
+  'JavaScript',
+  'React',
+  'Python',
+  'Node.js',
+  'SQL',
+  'Communication',
+  'Project Management',
+  'Digital Marketing',
+  'Content Writing',
+  'Figma',
+  'UI/UX Design',
+  'Excel',
+  'Data Analysis',
+  'Financial Modeling',
+  'SEO',
+  'Java'
+];
+
 // Google Sheet Identifiers provided in prompt
 export const GOOGLE_SHEETS = {
   EMPLOYER_SHEET_ID: '1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec',

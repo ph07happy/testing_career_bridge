@@ -113,6 +113,17 @@ export const ApplicationCard = ({
               <ExternalLink size={12} />
             </a>
           )}
+          {application.githubUrl && application.githubUrl !== 'N/A' && (
+            <a
+              href={application.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="app-doc-link"
+            >
+              <span>GitHub</span>
+              <ExternalLink size={12} />
+            </a>
+          )}
         </div>
       </div>
 

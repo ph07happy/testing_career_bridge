@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import FormField from '../../components/FormField/FormField';
+import SkillsInput from '../../components/SkillsInput/SkillsInput';
 import { useToast } from '../../components/Toast/Toast';
 import { jobService } from '../../services/jobService';
 import { validateUrl } from '../../utils/validators';
+import { DEFAULT_SKILL_SUGGESTIONS } from '../../utils/constants';
 import confetti from 'canvas-confetti';
-import { Briefcase, Send, ArrowLeft, Sparkles } from 'lucide-react';
+import { Send, ArrowLeft } from 'lucide-react';
 import './Employer.css';
 
 export const PostJob = () => {
@@ -23,8 +25,36 @@ export const PostJob = () => {
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [skillSuggestions, setSkillSuggestions] = useState([]);
   const toast = useToast();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+    jobService
+      .getSuggestedSkills()
+      .then((employerSkills) => {
+        if (!active) return;
+        const merged = [...employerSkills];
+        const existingLower = new Set(employerSkills.map((s) => s.name.toLowerCase()));
+        DEFAULT_SKILL_SUGGESTIONS.forEach((fallback) => {
+          if (!existingLower.has(fallback.toLowerCase())) {
+            merged.push({ name: fallback, count: 0, fromEmployers: false });
+          }
+        });
+        setSkillSuggestions(merged);
+      })
+      .catch(() => {
+        if (active) {
+          setSkillSuggestions(
+            DEFAULT_SKILL_SUGGESTIONS.map((name) => ({ name, count: 0, fromEmployers: false }))
+          );
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -183,15 +213,17 @@ export const PostJob = () => {
             />
           </div>
 
-          <FormField
-            label="Prerequisite Skills (Comma Separated)"
+          <SkillsInput
+            label="Prerequisite Skills"
             name="skills"
             value={formData.skills}
             onChange={handleChange}
+            suggestions={skillSuggestions}
+            suggestionsTitle="Quick-Add Skill Suggestions (Also Shared as Suggestions for Applicants)"
             placeholder="e.g. React, Node.js, Communication, SEO, Python"
             required
             error={errors.skills}
-            hint="Enter skills separated by commas (e.g. JavaScript, CSS, Project Management)"
+            hint="Type skills separated by commas or press Enter, or click suggestions above. These skills also appear as suggestions for applicants."
           />
 
           <div className="form-submit-bar">
