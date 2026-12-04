@@ -7,24 +7,29 @@
   z-index: 99999;
   pointer-events: none;
   display: flex;
+  overflow: hidden;
 }
 
 .page-curtain-strip {
-  flex: 1;
+  flex: 1 0 20%;
   height: 100dvh;
-  background: linear-gradient(180deg, var(--primary-dark-blue) 0%, var(--secondary-blue) 100%);
-  border-right: 1px solid rgba(151, 215, 255, 0.14);
-  transform: translateY(0);
+  /* Subtle horizontal overlap prevents subpixel hairline gaps during GPU transforms */
+  margin-right: -2px;
+  padding-right: 2px;
+  background: linear-gradient(180deg, #064b69 0%, #086288 55%, #4D8DBA 100%);
+  transform: translate3d(0, 0, 0);
   transition: transform 1.4s cubic-bezier(0.85, 0, 0.15, 1);
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .page-curtain-strip:last-child {
-  border-right: none;
+  margin-right: 0;
+  padding-right: 0;
 }
 
 .page-curtain-container.animate .page-curtain-strip {
-  transform: translateY(-100%);
+  transform: translate3d(0, -100%, 0);
 }
 
 .page-curtain-strip:nth-child(1) { transition-delay: 0s; }
