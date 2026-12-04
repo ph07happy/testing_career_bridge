@@ -55,7 +55,7 @@ export const Footer = () => {
         {/* Bottom copyright & attribution */}
         <div className="footer-bottom">
           <p className="footer-copyright">
-            &copy; 2026 Career Bridge. All rights reserved.
+            &copy; Rotaract District 3011. All rights reserved.
           </p>
           <div className="footer-sub-links">
             <span className="footer-tagline">Youth Empowerment &bull; Fellowship &bull; Professional Service</span>
