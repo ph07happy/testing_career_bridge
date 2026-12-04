@@ -147,7 +147,7 @@ export const EmployerApplications = () => {
       <div className="stats-grid">
         <div className="card stat-metric-card">
           <div className="metric-icon-wrap icon-primary">
-            <Users size={26} />
+            <Users size={30} />
           </div>
           <div className="metric-details">
             <span className="metric-number">{applications.length}</span>
