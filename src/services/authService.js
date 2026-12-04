@@ -66,9 +66,9 @@ export const authService = {
   },
 
   /**
-   * Registers a new Job Finder
+   * Registers a new Applicant
    */
-  async registerJobFinder({ name, mobile, email, password, confirmPassword }) {
+  async registerApplicant({ name, mobile, email, password, confirmPassword }) {
     // 1. Validation
     if (!name?.trim()) throw new Error('Full Name is required');
 
@@ -94,12 +94,12 @@ export const authService = {
     await setFirestoreDoc('users', user.uid, {
       uid: user.uid,
       email: email.trim().toLowerCase(),
-      role: USER_ROLES.JOB_FINDER,
+      role: USER_ROLES.APPLICANT,
       displayName: sanitizeInput(name),
       createdAt: new Date().toISOString()
     });
 
-    // 4. Applicant profile in 'jobFinders'
+    // 4. Applicant profile in 'applicants'
     const applicantProfile = {
       uid: user.uid,
       name: sanitizeInput(name),
@@ -116,9 +116,9 @@ export const authService = {
       totalApplications: 0,
       createdAt: new Date().toISOString()
     };
-    await setFirestoreDoc('jobFinders', user.uid, applicantProfile);
+    await setFirestoreDoc('applicants', user.uid, applicantProfile);
 
-    return { user, profile: applicantProfile, role: USER_ROLES.JOB_FINDER };
+    return { user, profile: applicantProfile, role: USER_ROLES.APPLICANT };
   },
 
   /**
@@ -142,7 +142,7 @@ export const authService = {
       if (empDoc) {
         role = USER_ROLES.EMPLOYER;
       } else {
-        role = USER_ROLES.JOB_FINDER;
+        role = USER_ROLES.APPLICANT;
       }
       await setFirestoreDoc('users', user.uid, {
         uid: user.uid,
@@ -157,7 +157,7 @@ export const authService = {
     if (role === USER_ROLES.EMPLOYER) {
       profile = await getFirestoreDoc('employers', user.uid);
     } else {
-      profile = await getFirestoreDoc('jobFinders', user.uid);
+      profile = await getFirestoreDoc('applicants', user.uid);
     }
 
     return { user, role, profile };

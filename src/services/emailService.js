@@ -75,7 +75,7 @@ Application Details:
 - Organization: ${companyName}
 - Submitted: ${new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date())}
 
-You can check the progress of your application on your Job Finder Dashboard.
+You can check the progress of your application on your Applicant Dashboard.
 
 Best wishes for your career journey!
 

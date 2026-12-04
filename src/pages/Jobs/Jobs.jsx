@@ -41,7 +41,7 @@ export const Jobs = () => {
       return;
     }
     if (isEmployer) {
-      toast.warning('Employers cannot apply for jobs. Please log in as a Job Finder.');
+      toast.warning('Employers cannot apply for jobs. Please log in as an Applicant.');
       return;
     }
     setSelectedJobForApply(job);
@@ -264,7 +264,7 @@ export const Jobs = () => {
             ) : (
               <div className="no-resume-alert">
                 <p>You have not uploaded any resumes to your profile yet.</p>
-                <Link to="/job-finder/resumes" className="btn btn-outline btn-sm">
+                <Link to="/applicant/resumes" className="btn btn-outline btn-sm">
                   Upload Resume First
                 </Link>
               </div>

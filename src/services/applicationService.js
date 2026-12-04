@@ -16,7 +16,7 @@ export const applicationService = {
    */
   async submitApplication(candidateUser, candidateProfile, job, applicationData) {
     if (!candidateUser || !candidateUser.uid) {
-      throw new Error('You must be logged in as a Job Finder to apply.');
+      throw new Error('You must be logged in as an Applicant to apply.');
     }
 
     if (!job || !job.jobId) {
@@ -84,12 +84,12 @@ export const applicationService = {
 
     // 8. Increment candidate total applications
     if (candidateProfile) {
-      await updateFirestoreDoc('jobFinders', candidateUser.uid, {
+      await updateFirestoreDoc('applicants', candidateUser.uid, {
         totalApplications: (candidateProfile.totalApplications || 0) + 1
       });
     }
 
-    // 9. Sync to Job Finder Google Sheet in background
+    // 9. Sync to Applicant Google Sheet in background
     spreadsheetService.syncApplication(newApp).catch((err) => {
       console.warn('Google Sheets application sync notice:', err);
     });

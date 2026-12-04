@@ -21,7 +21,7 @@ Google Sheets (Employer & Candidate Sheets) + Gmail (Free Confirmation Emails)
 ### Configured Google Sheets:
 1. **Employer Job Postings Sheet**:
    - Sheet ID: `1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec`
-2. **Job Finder Applications Sheet**:
+2. **Applicant Applications Sheet**:
    - Sheet ID: `1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA`
 
 ---
@@ -48,7 +48,7 @@ Set the first row (Row 1 Header) of your Google Sheet to:
 
 ---
 
-### Sheet 2: Job Finder Applications (`1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA`)
+### Sheet 2: Applicant Applications (`1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA`)
 Set the first row (Row 1 Header) of your Google Sheet to:
 
 | Column | Header Name | Description |
@@ -89,7 +89,7 @@ Set the first row (Row 1 Header) of your Google Sheet to:
  */
 
 const EMPLOYER_SHEET_ID = "1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec";
-const JOB_FINDER_SHEET_ID = "1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA";
+const APPLICANT_SHEET_ID = "1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA";
 
 function doPost(e) {
   try {
@@ -133,7 +133,7 @@ function doPost(e) {
     // 2. Action: ADD_APPLICATION
     if (action === "ADD_APPLICATION") {
       const data = payload.data;
-      const sheet = SpreadsheetApp.openById(JOB_FINDER_SHEET_ID).getActiveSheet();
+      const sheet = SpreadsheetApp.openById(APPLICANT_SHEET_ID).getActiveSheet();
 
       sheet.appendRow([
         data.applicationId || "",

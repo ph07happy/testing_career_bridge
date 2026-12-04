@@ -20,7 +20,7 @@ We adhere to the data minimization principle. We collect only what is necessary 
 - LinkedIn Profile URL
 - Job Profile Descriptions and Requirements
 
-### For Job Finders (Candidates):
+### For Applicants (Candidates):
 - Full Name
 - Mobile Number
 - Email Address

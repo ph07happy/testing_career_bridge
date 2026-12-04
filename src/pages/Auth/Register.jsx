@@ -11,7 +11,7 @@ import './Auth.css';
 
 export const Register = () => {
   const [searchParams] = useSearchParams();
-  const initialRole = searchParams.get('role') === 'employer' ? USER_ROLES.EMPLOYER : USER_ROLES.JOB_FINDER;
+  const initialRole = searchParams.get('role') === 'employer' ? USER_ROLES.EMPLOYER : USER_ROLES.APPLICANT;
 
   const [activeTab, setActiveTab] = useState(initialRole);
   const [formData, setFormData] = useState({
@@ -26,7 +26,7 @@ export const Register = () => {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
-  const { registerEmployer, registerJobFinder } = useAuth();
+  const { registerEmployer, registerApplicant } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
 
@@ -87,15 +87,15 @@ export const Register = () => {
         toast.success('Employer account created successfully! Verification email dispatched.');
         navigate('/employer/dashboard');
       } else {
-        await registerJobFinder({
+        await registerApplicant({
           name: formData.name,
           mobile: formData.mobile,
           email: formData.email,
           password: formData.password,
           confirmPassword: formData.confirmPassword
         });
-        toast.success('Job Finder account created successfully! Verification email dispatched.');
-        navigate('/job-finder/dashboard');
+        toast.success('Applicant account created successfully! Verification email dispatched.');
+        navigate('/applicant/dashboard');
       }
     } catch (err) {
       console.error('Registration error:', err);
@@ -117,11 +117,11 @@ export const Register = () => {
       <div className="auth-role-tabs">
         <button
           type="button"
-          onClick={() => setActiveTab(USER_ROLES.JOB_FINDER)}
-          className={`role-tab-btn ${activeTab === USER_ROLES.JOB_FINDER ? 'active' : ''}`}
+          onClick={() => setActiveTab(USER_ROLES.APPLICANT)}
+          className={`role-tab-btn ${activeTab === USER_ROLES.APPLICANT ? 'active' : ''}`}
         >
           <GraduationCap size={16} />
-          <span>Register as Job Finder</span>
+          <span>Register as Applicant</span>
         </button>
         <button
           type="button"
@@ -256,7 +256,7 @@ export const Register = () => {
           <span>
             {loading
               ? 'Creating Account...'
-              : `Register as ${activeTab === USER_ROLES.EMPLOYER ? 'Employer' : 'Job Finder'}`}
+              : `Register as ${activeTab === USER_ROLES.EMPLOYER ? 'Employer' : 'Applicant'}`}
           </span>
         </button>
       </form>

@@ -40,16 +40,16 @@ export const profileService = {
   },
 
   /**
-   * Fetches Job Finder Profile
+   * Fetches Applicant Profile
    */
-  async getJobFinderProfile(uid) {
-    return getFirestoreDoc('jobFinders', uid);
+  async getApplicantProfile(uid) {
+    return getFirestoreDoc('applicants', uid);
   },
 
   /**
-   * Updates Job Finder Profile details
+   * Updates Applicant Profile details
    */
-  async updateJobFinderProfile(uid, profileData) {
+  async updateApplicantProfile(uid, profileData) {
     const {
       name,
       mobile,
@@ -111,7 +111,7 @@ export const profileService = {
       graduationCourse: (graduationCourse || '').trim()
     });
 
-    await updateFirestoreDoc('jobFinders', uid, cleanData);
+    await updateFirestoreDoc('applicants', uid, cleanData);
     await updateFirestoreDoc('users', uid, { displayName: cleanData.name });
     return cleanData;
   },
@@ -139,7 +139,7 @@ export const profileService = {
       }
     ];
 
-    await updateFirestoreDoc('jobFinders', candidateUid, { resumes: updatedResumes });
+    await updateFirestoreDoc('applicants', candidateUid, { resumes: updatedResumes });
     return updatedResumes;
   },
 
@@ -155,7 +155,7 @@ export const profileService = {
     }
 
     const updatedResumes = currentResumes.filter((r) => r.id !== resumeId);
-    await updateFirestoreDoc('jobFinders', candidateUid, { resumes: updatedResumes });
+    await updateFirestoreDoc('applicants', candidateUid, { resumes: updatedResumes });
     return updatedResumes;
   }
 };

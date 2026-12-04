@@ -3,9 +3,9 @@ import useAuth from '../../hooks/useAuth';
 import { useToast } from '../../components/Toast/Toast';
 import { authService } from '../../services/authService';
 import { KeyRound, Shield, FileSpreadsheet } from 'lucide-react';
-import './JobFinder.css';
+import './Applicant.css';
 
-export const JobFinderSettings = () => {
+export const ApplicantSettings = () => {
   const { currentUser } = useAuth();
   const toast = useToast();
 
@@ -20,7 +20,7 @@ export const JobFinderSettings = () => {
   };
 
   return (
-    <div className="jobfinder-settings-root animate-fade-in">
+    <div className="applicant-settings-root animate-fade-in">
       <div className="page-header-row">
         <div>
           <h2 className="section-title">Candidate Account Settings</h2>
@@ -62,4 +62,4 @@ export const JobFinderSettings = () => {
   );
 };
 
-export default JobFinderSettings;
+export default ApplicantSettings;

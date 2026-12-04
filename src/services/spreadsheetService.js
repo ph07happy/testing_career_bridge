@@ -51,13 +51,13 @@ export const spreadsheetService = {
   },
 
   /**
-   * Syncs new candidate application to Job Finder Google Sheet
+   * Syncs new candidate application to Applicant Google Sheet
    * Sheet ID: 1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA
    */
   async syncApplication(applicationData) {
     const payload = {
       action: 'ADD_APPLICATION',
-      sheetId: GOOGLE_SHEETS.JOB_FINDER_SHEET_ID,
+      sheetId: GOOGLE_SHEETS.APPLICANT_SHEET_ID,
       data: {
         applicationId: applicationData.applicationId,
         jobId: applicationData.jobId,

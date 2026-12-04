@@ -24,7 +24,7 @@ import {
 import './Home.css';
 
 export const Home = () => {
-  const { isAuthenticated, isEmployer, isJobFinder, userProfile, currentUser, openAuthPopup } = useAuth();
+  const { isAuthenticated, isEmployer, isApplicant, userProfile, currentUser, openAuthPopup } = useAuth();
   const [recentEightHourJobs, setRecentEightHourJobs] = useState([]);
   const [featuredJobs, setFeaturedJobs] = useState([]);
   const [loadingJobs, setLoadingJobs] = useState(true);
@@ -65,7 +65,7 @@ export const Home = () => {
       return;
     }
     if (isEmployer) {
-      toast.warning('Employers cannot apply for jobs. Please log in as a Job Finder.');
+      toast.warning('Employers cannot apply for jobs. Please log in as an Applicant.');
       return;
     }
     setSelectedJobForApply(job);
@@ -145,8 +145,8 @@ export const Home = () => {
                   <Briefcase size={18} />
                   <span>Post a Job Opening</span>
                 </Link>
-              ) : isJobFinder ? (
-                <Link to="/job-finder/dashboard" className="btn btn-outline btn-lg">
+              ) : isApplicant ? (
+                <Link to="/applicant/dashboard" className="btn btn-outline btn-lg">
                   <GraduationCap size={18} />
                   <span>View My Applications</span>
                 </Link>
@@ -416,7 +416,7 @@ export const Home = () => {
             ) : (
               <div className="no-resume-alert">
                 <p>You have not uploaded any resumes yet.</p>
-                <Link to="/job-finder/resumes" className="btn btn-outline btn-sm">
+                <Link to="/applicant/resumes" className="btn btn-outline btn-sm">
                   Upload Resume First
                 </Link>
               </div>

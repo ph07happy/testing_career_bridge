@@ -1,8 +1,8 @@
-.jobfinder-dashboard-root,
-.jobfinder-profile-root,
+.applicant-dashboard-root,
+.applicant-profile-root,
 .resumes-root,
 .my-applications-root,
-.jobfinder-settings-root {
+.applicant-settings-root {
   display: flex;
   flex-direction: column;
   gap: 1.75rem;

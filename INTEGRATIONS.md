@@ -48,7 +48,7 @@ Provides foundational backend services: user authentication, document storage fo
 ### 2. Google Sheets & Google Apps Script
 
 #### Purpose
-Mirrors all published job profiles into the district's Employer Sheet (`1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec`) and all candidate applications into the Job Finder Sheet (`1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA`).
+Mirrors all published job profiles into the district's Employer Sheet (`1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec`) and all candidate applications into the Applicant Sheet (`1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA`).
 
 #### Architecture
 ```text

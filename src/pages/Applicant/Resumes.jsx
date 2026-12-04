@@ -14,7 +14,7 @@ import {
   FileCheck,
   CheckCircle2
 } from 'lucide-react';
-import './JobFinder.css';
+import './Applicant.css';
 
 export const Resumes = () => {
   const { currentUser, userProfile, refreshProfile } = useAuth();

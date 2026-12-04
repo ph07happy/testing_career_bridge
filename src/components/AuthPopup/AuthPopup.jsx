@@ -39,9 +39,9 @@ export const AuthPopup = () => {
     navigate('/auth/login?role=employer');
   };
 
-  const handleJobFinderSignIn = () => {
+  const handleApplicantSignIn = () => {
     handleDismiss();
-    navigate('/auth/login?role=jobFinder');
+    navigate('/auth/login?role=applicant');
   };
 
   const handleRegister = () => {
@@ -91,11 +91,11 @@ export const AuthPopup = () => {
           </button>
 
           <button
-            onClick={handleJobFinderSignIn}
-            className="auth-action-btn jobfinder-btn"
+            onClick={handleApplicantSignIn}
+            className="auth-action-btn applicant-btn"
           >
             <GraduationCap size={18} />
-            <span>Sign In as Job Finder</span>
+            <span>Sign In as Applicant</span>
           </button>
 
           <button

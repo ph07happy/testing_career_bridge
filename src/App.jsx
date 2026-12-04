@@ -26,12 +26,12 @@ import EmployerApplications from './pages/Employer/EmployerApplications';
 import EmployerProfile from './pages/Employer/EmployerProfile';
 import EmployerSettings from './pages/Employer/EmployerSettings';
 
-// Job Finder Pages
-import JobFinderDashboard from './pages/JobFinder/JobFinderDashboard';
-import JobFinderProfile from './pages/JobFinder/JobFinderProfile';
-import Resumes from './pages/JobFinder/Resumes';
-import MyApplications from './pages/JobFinder/MyApplications';
-import JobFinderSettings from './pages/JobFinder/JobFinderSettings';
+// Applicant Pages
+import ApplicantDashboard from './pages/Applicant/ApplicantDashboard';
+import ApplicantProfile from './pages/Applicant/ApplicantProfile';
+import Resumes from './pages/Applicant/Resumes';
+import MyApplications from './pages/Applicant/MyApplications';
+import ApplicantSettings from './pages/Applicant/ApplicantSettings';
 
 export const App = () => {
   return (
@@ -74,21 +74,21 @@ export const App = () => {
         <Route index element={<Navigate to="/employer/dashboard" replace />} />
       </Route>
 
-      {/* 4. Protected Job Finder Portal */}
+      {/* 4. Protected Applicant Portal */}
       <Route
-        path="/job-finder"
+        path="/applicant"
         element={
-          <ProtectedRoute allowedRoles={[USER_ROLES.JOB_FINDER]}>
+          <ProtectedRoute allowedRoles={[USER_ROLES.APPLICANT]}>
             <DashboardLayout />
           </ProtectedRoute>
         }
       >
-        <Route path="dashboard" element={<JobFinderDashboard />} />
-        <Route path="profile" element={<JobFinderProfile />} />
+        <Route path="dashboard" element={<ApplicantDashboard />} />
+        <Route path="profile" element={<ApplicantProfile />} />
         <Route path="resumes" element={<Resumes />} />
         <Route path="applications" element={<MyApplications />} />
-        <Route path="settings" element={<JobFinderSettings />} />
-        <Route index element={<Navigate to="/job-finder/dashboard" replace />} />
+        <Route path="settings" element={<ApplicantSettings />} />
+        <Route index element={<Navigate to="/applicant/dashboard" replace />} />
       </Route>
 
       {/* Catch-all 404 */}

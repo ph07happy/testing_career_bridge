@@ -40,7 +40,7 @@ career_bridge/
 │   │   ├── Jobs/                 # Directory, search, filter, pagination
 │   │   ├── Auth/                 # Login, Register, Forgot Password
 │   │   ├── Employer/             # Dashboard, Post Job, My Jobs, Applications
-│   │   ├── JobFinder/            # Dashboard, Profile, Resumes, Applications
+│   │   ├── Applicant/            # Dashboard, Profile, Resumes, Applications
 │   │   └── Error/                # 404 Not Found & error states
 │   │
 │   ├── layouts/                  # Structural page shells

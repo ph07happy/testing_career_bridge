@@ -19,14 +19,14 @@ Build Recovery: Active & Persisted (Refer to `BUILD_STATE.md`)
 | Phase 5: Header / Footer / Home | [x] COMPLETED | rotaract3011.org link, clean professional layout |
 | Phase 6: Logo / Wheel / Animations | [x] COMPLETED | 24s Rotary wheel spin, About curtain animation, Logo transition |
 | Phase 7: Firebase Configuration | [x] COMPLETED | Config, Auth, Firestore, Storage, .env.example |
-| Phase 8: Authentication | [x] COMPLETED | Employer & Job Finder dual-role Auth, strong password validation |
+| Phase 8: Authentication | [x] COMPLETED | Employer & Applicant dual-role Auth, strong password validation |
 | Phase 9: Role-Based Routing | [x] COMPLETED | ProtectedRoute with role enforcement |
 | Phase 10: Employer Registration | [x] COMPLETED | Registration, firm details, validation |
 | Phase 11: Employer Dashboard | [x] COMPLETED | Job counts, statistics, quick actions |
 | Phase 12: Job Posting | [x] COMPLETED | JOB-XXXXXXXX generator, Firestore save, Sheets sync |
 | Phase 13: Job Management | [x] COMPLETED | Edit, soft-close, archive, applications overview |
-| Phase 14: Job Finder Registration | [x] COMPLETED | Registration, student/applicant onboarding |
-| Phase 15: Job Finder Profile | [x] COMPLETED | Education history, skills, links |
+| Phase 14: Applicant Registration | [x] COMPLETED | Registration, student/applicant onboarding |
+| Phase 15: Applicant Profile | [x] COMPLETED | Education history, skills, links |
 | Phase 16: Resume Management | [x] COMPLETED | Up to 4 resumes, Firebase Storage, PDF/DOC/DOCX check |
 | Phase 17: Job Browsing | [x] COMPLETED | Public/authenticated job directory, filters, search |
 | Phase 18: Application Workflow | [x] COMPLETED | Modal, resume selection, duplicate protection, APP-XXXXXXXX |

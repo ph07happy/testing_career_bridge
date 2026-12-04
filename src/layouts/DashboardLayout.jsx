@@ -18,7 +18,7 @@ import {
 import './DashboardLayout.css';
 
 export const DashboardLayout = () => {
-  const { isEmployer, isJobFinder, logout, userProfile, currentUser } = useAuth();
+  const { isEmployer, isApplicant, logout, userProfile, currentUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -44,7 +44,7 @@ export const DashboardLayout = () => {
                 {userProfile?.name || currentUser?.displayName || 'User'}
               </span>
               <span className="sidebar-user-badge">
-                {isEmployer ? 'Employer Portal' : 'Job Finder Portal'}
+                {isEmployer ? 'Employer Portal' : 'Applicant Portal'}
               </span>
             </div>
           </div>
@@ -104,7 +104,7 @@ export const DashboardLayout = () => {
             ) : (
               <>
                 <NavLink
-                  to="/job-finder/dashboard"
+                  to="/applicant/dashboard"
                   end
                   className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
                 >
@@ -121,7 +121,7 @@ export const DashboardLayout = () => {
                 </NavLink>
 
                 <NavLink
-                  to="/job-finder/applications"
+                  to="/applicant/applications"
                   className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
                 >
                   <Briefcase size={18} />
@@ -129,7 +129,7 @@ export const DashboardLayout = () => {
                 </NavLink>
 
                 <NavLink
-                  to="/job-finder/profile"
+                  to="/applicant/profile"
                   className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
                 >
                   <User size={18} />
@@ -137,7 +137,7 @@ export const DashboardLayout = () => {
                 </NavLink>
 
                 <NavLink
-                  to="/job-finder/resumes"
+                  to="/applicant/resumes"
                   className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
                 >
                   <FileText size={18} />
@@ -145,7 +145,7 @@ export const DashboardLayout = () => {
                 </NavLink>
 
                 <NavLink
-                  to="/job-finder/settings"
+                  to="/applicant/settings"
                   className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
                 >
                   <Settings size={18} />

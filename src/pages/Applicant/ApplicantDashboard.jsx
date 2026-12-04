@@ -16,9 +16,9 @@ import {
   ExternalLink,
   GraduationCap
 } from 'lucide-react';
-import './JobFinder.css';
+import './Applicant.css';
 
-export const JobFinderDashboard = () => {
+export const ApplicantDashboard = () => {
   const { currentUser, userProfile } = useAuth();
   const [applications, setApplications] = useState([]);
   const [recentEightHourJobs, setRecentEightHourJobs] = useState([]);
@@ -52,11 +52,11 @@ export const JobFinderDashboard = () => {
   const resumesCount = userProfile?.resumes?.length || 0;
 
   if (loading) {
-    return <Loader message="Loading Job Finder Dashboard..." />;
+    return <Loader message="Loading Applicant Dashboard..." />;
   }
 
   return (
-    <div className="jobfinder-dashboard-root animate-fade-in">
+    <div className="applicant-dashboard-root animate-fade-in">
       {/* Welcome Banner */}
       <div className="dashboard-welcome-banner card">
         <div className="welcome-text-group">
@@ -160,7 +160,7 @@ export const JobFinderDashboard = () => {
       <div className="dashboard-section card">
         <div className="section-header-compact">
           <h3 className="sub-title">Recent Applications Submitted</h3>
-          <Link to="/job-finder/applications" className="view-link">
+          <Link to="/applicant/applications" className="view-link">
             <span>View All ({applications.length})</span>
             <ArrowRight size={15} />
           </Link>
@@ -238,4 +238,4 @@ export const JobFinderDashboard = () => {
   );
 };
 
-export default JobFinderDashboard;
+export default ApplicantDashboard;

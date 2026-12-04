@@ -24,8 +24,8 @@ service cloud.firestore {
       return hasUserRecord() && getUserRole() == 'employer';
     }
 
-    function isUserJobFinder() {
-      return hasUserRecord() && getUserRole() == 'jobFinder';
+    function isUserApplicant() {
+      return hasUserRecord() && getUserRole() == 'applicant';
     }
 
     // 1. Users Base Collection (Account Role Mapping)
@@ -34,7 +34,7 @@ service cloud.firestore {
       allow create: if isOwner(userId) &&
                        request.resource.data.uid == userId &&
                        (request.resource.data.role == 'employer' ||
-                        request.resource.data.role == 'jobFinder');
+                        request.resource.data.role == 'applicant');
       allow update: if isOwner(userId) &&
                        request.resource.data.uid == resource.data.uid &&
                        request.resource.data.role == resource.data.role; // Prevent role escalation
@@ -48,10 +48,10 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // 3. Applicants (jobFinders) Profile Collection
-    match /jobFinders/{userId} {
+    // 3. Applicants Profile Collection
+    match /applicants/{userId} {
       allow read: if isOwner(userId);
-      allow create, update: if isOwner(userId) && isUserJobFinder();
+      allow create, update: if isOwner(userId) && isUserApplicant();
       allow delete: if false;
     }
 
@@ -69,7 +69,7 @@ service cloud.firestore {
       allow update: if (isUserEmployer() &&
                         resource.data.employerUid == request.auth.uid &&
                         request.resource.data.employerUid == resource.data.employerUid) ||
-                       (isUserJobFinder() &&
+                       (isUserApplicant() &&
                         resource.data.status == 'Active' &&
                         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['applicationsCount', 'updatedAt']) &&
                         request.resource.data.applicationsCount == resource.data.applicationsCount + 1);
@@ -86,7 +86,7 @@ service cloud.firestore {
                       resource.data.employerUid == request.auth.uid);
 
       // Only authenticated applicants can create an application for an active job with matching employerUid
-      allow create: if isUserJobFinder() &&
+      allow create: if isUserApplicant() &&
                        request.resource.data.candidateUid == request.auth.uid &&
                        request.resource.data.status == 'Applied' &&
                        exists(/databases/$(database)/documents/jobs/$(request.resource.data.jobId)) &&
@@ -99,7 +99,7 @@ service cloud.firestore {
                        request.resource.data.candidateUid == resource.data.candidateUid &&
                        request.resource.data.jobId == resource.data.jobId &&
                        ((isUserEmployer() && resource.data.employerUid == request.auth.uid) ||
-                        (isUserJobFinder() && resource.data.candidateUid == request.auth.uid && request.resource.data.status == 'Withdrawn'));
+                        (isUserApplicant() && resource.data.candidateUid == request.auth.uid && request.resource.data.status == 'Withdrawn'));
 
       allow delete: if false; // Applications must remain for audit/records
     }

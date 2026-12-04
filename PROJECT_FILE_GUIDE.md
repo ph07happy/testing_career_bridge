@@ -72,7 +72,7 @@ This guide documents every important source and configuration file within the Ca
 #### `src/App.jsx`
 - **Extension**: `.jsx` (JavaScript XML)
 - **Controlled Section**: Global Application Routing & Layout Switcher
-- **Responsibilities**: Configures public routes, authentication routes, and role-protected subtrees (`/employer/*` and `/job-finder/*`).
+- **Responsibilities**: Configures public routes, authentication routes, and role-protected subtrees (`/employer/*` and `/applicant/*`).
 - **Dependencies**: `react-router-dom`, `ProtectedRoute`.
 
 ---
@@ -127,12 +127,12 @@ This guide documents every important source and configuration file within the Ca
 #### `src/components/AuthPopup/AuthPopup.jsx`
 - **Extension**: `.jsx` (JavaScript XML)
 - **Controlled Section**: Automatic Initial Visit Authentication Prompt
-- **Responsibilities**: Floats on unauthenticated initial load. Displays "Sign In as Employer", "Sign In as Job Finder", "Register", and dismiss controls.
+- **Responsibilities**: Floats on unauthenticated initial load. Displays "Sign In as Employer", "Sign In as Applicant", "Register", and dismiss controls.
 
 #### `src/components/ProtectedRoute/ProtectedRoute.jsx`
 - **Extension**: `.jsx` (JavaScript XML)
 - **Controlled Section**: Client-side Navigation Guard
-- **Responsibilities**: Validates user authentication and verifies role membership (`employer` vs `jobFinder`), displaying an unauthorized notice or redirecting to login.
+- **Responsibilities**: Validates user authentication and verifies role membership (`employer` vs `applicant`), displaying an unauthorized notice or redirecting to login.
 
 #### `src/components/JobCard/JobCard.jsx`
 - **Extension**: `.jsx` (JavaScript XML)
@@ -181,7 +181,7 @@ This guide documents every important source and configuration file within the Ca
 #### `src/services/applicationService.js`
 - **Extension**: `.js` (JavaScript)
 - **Controlled Section**: Candidate Applications Pipeline
-- **Responsibilities**: Prevents duplicate applications to the same job, generates `APP-XXXXXXXX` IDs, updates job applicant counts, triggers Job Finder Google Sheet sync, provides CSV export.
+- **Responsibilities**: Prevents duplicate applications to the same job, generates `APP-XXXXXXXX` IDs, updates job applicant counts, triggers Applicant Google Sheet sync, provides CSV export.
 
 #### `src/services/profileService.js`
 - **Extension**: `.js` (JavaScript)

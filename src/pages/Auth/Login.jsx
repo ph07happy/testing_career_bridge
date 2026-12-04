@@ -11,7 +11,7 @@ import './Auth.css';
 
 export const Login = () => {
   const [searchParams] = useSearchParams();
-  const initialRole = searchParams.get('role') === 'employer' ? USER_ROLES.EMPLOYER : USER_ROLES.JOB_FINDER;
+  const initialRole = searchParams.get('role') === 'employer' ? USER_ROLES.EMPLOYER : USER_ROLES.APPLICANT;
   const redirectPath = searchParams.get('redirect');
 
   const [activeTab, setActiveTab] = useState(initialRole);
@@ -54,7 +54,7 @@ export const Login = () => {
       } else if (res.role === USER_ROLES.EMPLOYER) {
         navigate('/employer/dashboard');
       } else {
-        navigate('/job-finder/dashboard');
+        navigate('/applicant/dashboard');
       }
     } catch (err) {
       console.error('Login error:', err);
@@ -76,11 +76,11 @@ export const Login = () => {
       <div className="auth-role-tabs">
         <button
           type="button"
-          onClick={() => setActiveTab(USER_ROLES.JOB_FINDER)}
-          className={`role-tab-btn ${activeTab === USER_ROLES.JOB_FINDER ? 'active' : ''}`}
+          onClick={() => setActiveTab(USER_ROLES.APPLICANT)}
+          className={`role-tab-btn ${activeTab === USER_ROLES.APPLICANT ? 'active' : ''}`}
         >
           <GraduationCap size={16} />
-          <span>Job Finder</span>
+          <span>Applicant</span>
         </button>
         <button
           type="button"
@@ -130,7 +130,7 @@ export const Login = () => {
           style={{ marginTop: '1rem' }}
         >
           <LogIn size={18} />
-          <span>{loading ? 'Authenticating...' : `Sign In as ${activeTab === USER_ROLES.EMPLOYER ? 'Employer' : 'Job Finder'}`}</span>
+          <span>{loading ? 'Authenticating...' : `Sign In as ${activeTab === USER_ROLES.EMPLOYER ? 'Employer' : 'Applicant'}`}</span>
         </button>
       </form>
 

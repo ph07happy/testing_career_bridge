@@ -9,7 +9,7 @@
 
 Career Bridge is a full-stack, production-ready web platform developed for **Rotaract District 3011** (Delhi, NCR, Haryana & surrounds). It is designed from the ground up to operate **100% on free-tier services** without requiring paid APIs, paid databases, or paid hosting.
 
-The platform provides dedicated, role-protected workflows for **Employers** to post and manage job opportunities, and for **Job Finders (Candidates)** to curate up to 4 tailored resumes, browse vetted opportunities, and apply seamlessly.
+The platform provides dedicated, role-protected workflows for **Employers** to post and manage job opportunities, and for **Applicants (Candidates)** to curate up to 4 tailored resumes, browse vetted opportunities, and apply seamlessly.
 
 ---
 
@@ -24,7 +24,7 @@ The platform provides dedicated, role-protected workflows for **Employers** to p
 - **CSV Export**: One-click export of applicant data sanitized of passwords or private tokens.
 - **Job Lifecycle Controls**: Edit postings, close expired positions, or archive without corrupting applicant audit trails.
 
-### For Job Finders (Candidates):
+### For Applicants (Candidates):
 - **Candidate Profile**: Academic history (Secondary, Senior Secondary, Graduation Passing Year, Degree Course), skills, portfolio, and LinkedIn links.
 - **Multi-Resume Management**: Upload, inspect, replace, and delete up to **4 distinct resumes/CVs** stored securely in Firebase Storage (PDF/DOC/DOCX, max 5MB).
 - **Opportunity Discovery**: Fast, searchable catalog with skill filters, sorting (newest, deadline, openings), and pagination.

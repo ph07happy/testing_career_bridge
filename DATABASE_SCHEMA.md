@@ -20,8 +20,8 @@ employers (Collection)
   ├── {userId} (Employer Profile)
   │     └── jobs (Referenced via employerUid)
   │
-jobFinders (Collection)
-  ├── {userId} (Job Finder Profile & Resumes)
+applicants (Collection)
+  ├── {userId} (Applicant Profile & Resumes)
   │     └── applications (Referenced via candidateUid)
   │
 jobs (Collection)
@@ -45,7 +45,7 @@ applications (Collection)
 |---|---|---|---|---|
 | `uid` | `string` | Yes | Firebase Auth UID | Readable by authenticated users; Writable only by owner |
 | `email` | `string` | Yes | User registered email | Lowercase normalized email |
-| `role` | `string` | Yes | Account role: `employer` or `jobFinder` | Immutable once set; prevents privilege escalation |
+| `role` | `string` | Yes | Account role: `employer` or `applicant` | Immutable once set; prevents privilege escalation |
 | `displayName` | `string` | Yes | Human-readable user name | Used across notifications and headers |
 | `createdAt` | `string` / `timestamp` | Yes | Account creation timestamp | Audit trail |
 | `updatedAt` | `string` / `timestamp` | No | Last modification timestamp | Audit trail |
@@ -71,8 +71,8 @@ applications (Collection)
 
 ---
 
-### 3. `jobFinders` Collection
-- **Collection Path**: `/jobFinders/{userId}`
+### 3. `applicants` Collection
+- **Collection Path**: `/applicants/{userId}`
 - **Document ID**: Firebase Authentication User UID (`user.uid`)
 - **Purpose**: Candidate profile, academic credentials, skills, and resume metadata.
 
@@ -142,7 +142,7 @@ applications (Collection)
 | `applicationId` | `string` | Yes | Unique ID (`APP-XXXXXXXX`) | Read by candidate owner or target employer; No public access |
 | `jobId` | `string` | Yes | Foreign key to `jobs` collection | Used to group applications |
 | `employerUid` | `string` | Yes | Foreign key to `employers` collection | Authorizes employer viewing |
-| `candidateUid` | `string` | Yes | Foreign key to `jobFinders` collection | Authorizes candidate viewing |
+| `candidateUid` | `string` | Yes | Foreign key to `applicants` collection | Authorizes candidate viewing |
 | `jobProfile` | `string` | Yes | Job title applied for | Denormalized display field |
 | `companyName` | `string` | Yes | Hiring organization name | Denormalized display field |
 | `candidateName` | `string` | Yes | Full applicant name | Sourced from applicant profile |

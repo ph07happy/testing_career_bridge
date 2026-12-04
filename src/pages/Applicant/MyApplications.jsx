@@ -7,7 +7,7 @@ import Loader from '../../components/Loader/Loader';
 import { useToast } from '../../components/Toast/Toast';
 import { APPLICATION_STATUS } from '../../utils/constants';
 import { Briefcase, Filter, Search } from 'lucide-react';
-import './JobFinder.css';
+import './Applicant.css';
 
 export const MyApplications = () => {
   const { currentUser } = useAuth();

@@ -2,7 +2,7 @@
 
 export const USER_ROLES = {
   EMPLOYER: 'employer',
-  JOB_FINDER: 'jobFinder'
+  APPLICANT: 'applicant'
 };
 
 export const ROTARACT_DISTRICT_URL = 'https://rotaract3011.org';
@@ -39,7 +39,7 @@ export const RESUME_CONFIG = {
 // Google Sheet Identifiers provided in prompt
 export const GOOGLE_SHEETS = {
   EMPLOYER_SHEET_ID: '1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec',
-  JOB_FINDER_SHEET_ID: '1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA'
+  APPLICANT_SHEET_ID: '1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA'
 };
 
 // Strict OWASP password requirement: 8+ chars, 1 uppercase, 1 lowercase, 1 number, 1 special char

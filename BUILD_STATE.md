@@ -28,8 +28,8 @@ Overall State: [x] COMPLETED
 - [x] PHASE 11 — Employer Dashboard
 - [x] PHASE 12 — Job Posting
 - [x] PHASE 13 — Job Management
-- [x] PHASE 14 — Job Finder Registration
-- [x] PHASE 15 — Job Finder Profile
+- [x] PHASE 14 — Applicant Registration
+- [x] PHASE 15 — Applicant Profile
 - [x] PHASE 16 — Resume Management
 - [x] PHASE 17 — Job Browsing
 - [x] PHASE 18 — Application Workflow
@@ -55,8 +55,8 @@ Overall State: [x] COMPLETED
 - **Git Status**: [x] Initialized with atomic milestone commits
 - **GitHub Status**: [x] Pushed and tracked to remote origin (https://github.com/ph07happy/testing_career_bridge.git on branch `main`). Verified live.
 - **Firebase Configuration Status**: [x] Linked to Firebase project `career-bridge-94f35` (`.firebaserc`, `.env`, `firebase.json`, `firestore.rules`, `storage.rules`, `firestore.indexes.json`) with `/__/firebase/init.json` CI runtime fallback.
-- **Authentication Status**: [x] Dual-role (Employer & Job Finder), password validation regex, show/hide toggle, password reset
-- **Google Sheets Status**: [x] Connected to Employer Sheet (`1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec`) & Job Finder Sheet (`1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA`) via Google Apps Script Web App
+- **Authentication Status**: [x] Dual-role (Employer & Applicant), password validation regex, show/hide toggle, password reset
+- **Google Sheets Status**: [x] Connected to Employer Sheet (`1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec`) & Applicant Sheet (`1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA`) via Google Apps Script Web App
 - **Email Status**: [x] Configured with free Google Apps Script MailApp / EmailJS dispatcher
 - **Security Status**: [x] Strict Firestore/Storage rules, XSS sanitization, duplicate application prevention, zero secrets in frontend
 - **Testing Status**: [x] End-to-end verification performed, build passed without warnings
@@ -71,7 +71,7 @@ Overall State: [x] COMPLETED
 - Implemented `SideRotaryWheel` on the left viewport edge (~60% visible) matching `rotaract3011.org`'s `3 deg/s` idle rotation + `0.075 deg/px` scroll-linked rotation with `exp(-14 * dt)` exponential smoothing, smoothstep scale/tuck (`0..1000px`), and removed the previous 24s CSS rotation segment.
 - Implemented `PageCurtain` full-webpage 5-strip vertical curtain reveal (`1.4s cubic-bezier(0.85, 0, 0.15, 1)`, `0.12s` stagger).
 - Built Employer registration, dashboard, job posting, job management, applications review, and CSV export.
-- Built Job Finder registration, profile (education history), multi-resume management (up to 4 resumes), job browsing, and application flow.
+- Built Applicant registration, profile (education history), multi-resume management (up to 4 resumes), job browsing, and application flow.
 - Configured 8-hour recent openings algorithm and display widget.
 - Configured strict Cloud Firestore RBAC rules and Cloud Storage rules.
 - Created all 12 required markdown specification documents.

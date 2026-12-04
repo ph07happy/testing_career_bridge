@@ -8,7 +8,7 @@ import { Menu, X, User, LogOut, Briefcase, PlusCircle, LayoutDashboard } from 'l
 import './Navbar.css';
 
 export const Navbar = () => {
-  const { isAuthenticated, isEmployer, isJobFinder, logout, openAuthPopup, currentUser } = useAuth();
+  const { isAuthenticated, isEmployer, isApplicant, logout, openAuthPopup, currentUser } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -26,7 +26,7 @@ export const Navbar = () => {
 
   return (
     <header className="navbar-header">
-      <div className="container navbar-container">
+      <div className={`container navbar-container ${isAuthenticated ? 'navbar-authenticated' : ''}`}>
         {/* Brand & Logos */}
         <Link to="/" className="navbar-brand" onClick={closeMobile}>
           <RotaryWheel size={40} className="nav-rotary-wheel" />
@@ -78,13 +78,13 @@ export const Navbar = () => {
                   </Link>
                 </>
               )}
-              {isJobFinder && (
+              {isApplicant && (
                 <>
-                  <Link to="/job-finder/dashboard" className="btn btn-outline btn-sm">
+                  <Link to="/applicant/dashboard" className="btn btn-outline btn-sm">
                     <Briefcase size={16} />
                     <span>Dashboard</span>
                   </Link>
-                  <Link to="/job-finder/profile" className="btn btn-outline btn-sm">
+                  <Link to="/applicant/profile" className="btn btn-outline btn-sm">
                     <User size={16} />
                     <span>Profile</span>
                   </Link>
@@ -156,10 +156,10 @@ export const Navbar = () => {
                   </>
                 ) : (
                   <>
-                    <Link to="/job-finder/dashboard" className="btn btn-outline w-full" onClick={closeMobile}>
+                    <Link to="/applicant/dashboard" className="btn btn-outline w-full" onClick={closeMobile}>
                       Dashboard
                     </Link>
-                    <Link to="/job-finder/profile" className="btn btn-outline w-full" onClick={closeMobile}>
+                    <Link to="/applicant/profile" className="btn btn-outline w-full" onClick={closeMobile}>
                       My Profile
                     </Link>
                   </>

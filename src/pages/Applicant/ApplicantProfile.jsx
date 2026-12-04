@@ -5,9 +5,9 @@ import FormField from '../../components/FormField/FormField';
 import { useToast } from '../../components/Toast/Toast';
 import { validatePhone, validateUrl, validateYear } from '../../utils/validators';
 import { User, Save, GraduationCap, Briefcase, Link2 } from 'lucide-react';
-import './JobFinder.css';
+import './Applicant.css';
 
-export const JobFinderProfile = () => {
+export const ApplicantProfile = () => {
   const { currentUser, userProfile, refreshProfile } = useAuth();
   const [formData, setFormData] = useState({
     name: userProfile?.name || currentUser?.displayName || '',
@@ -74,7 +74,7 @@ export const JobFinderProfile = () => {
 
     try {
       setSaving(true);
-      await profileService.updateJobFinderProfile(currentUser.uid, {
+      await profileService.updateApplicantProfile(currentUser.uid, {
         ...formData,
         skills: formData.skills.split(',').map((s) => s.trim()).filter(Boolean)
       });
@@ -89,7 +89,7 @@ export const JobFinderProfile = () => {
   };
 
   return (
-    <div className="jobfinder-profile-root animate-fade-in">
+    <div className="applicant-profile-root animate-fade-in">
       <div className="page-header-row">
         <div>
           <h2 className="section-title">Candidate Profile &amp; Education</h2>
@@ -237,4 +237,4 @@ export const JobFinderProfile = () => {
   );
 };
 
-export default JobFinderProfile;
+export default ApplicantProfile;

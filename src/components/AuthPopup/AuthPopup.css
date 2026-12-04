@@ -107,13 +107,13 @@
   transform: translateY(-1px);
 }
 
-.jobfinder-btn {
+.applicant-btn {
   background-color: var(--light-blue-bg);
   color: var(--primary-dark-blue);
   border-color: var(--light-blue);
 }
 
-.jobfinder-btn:hover {
+.applicant-btn:hover {
   background-color: var(--light-blue);
   color: var(--primary-dark-blue);
   transform: translateY(-1px);

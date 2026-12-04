@@ -27,8 +27,8 @@ export const AuthProvider = ({ children }) => {
           if (userRole === USER_ROLES.EMPLOYER) {
             const empProfile = await getFirestoreDoc('employers', user.uid);
             setUserProfile(empProfile);
-          } else if (userRole === USER_ROLES.JOB_FINDER) {
-            const applicantProfile = await getFirestoreDoc('jobFinders', user.uid);
+          } else if (userRole === USER_ROLES.APPLICANT) {
+            const applicantProfile = await getFirestoreDoc('applicants', user.uid);
             setUserProfile(applicantProfile);
           } else {
             setUserProfile(null);
@@ -65,8 +65,8 @@ export const AuthProvider = ({ children }) => {
     return res;
   };
 
-  const registerJobFinder = async (formData) => {
-    const res = await authService.registerJobFinder(formData);
+  const registerApplicant = async (formData) => {
+    const res = await authService.registerApplicant(formData);
     setCurrentUser(res.user);
     setRole(res.role);
     setUserProfile(res.profile);
@@ -86,8 +86,8 @@ export const AuthProvider = ({ children }) => {
     if (role === USER_ROLES.EMPLOYER) {
       const profile = await getFirestoreDoc('employers', currentUser.uid);
       setUserProfile(profile);
-    } else if (role === USER_ROLES.JOB_FINDER) {
-      const profile = await getFirestoreDoc('jobFinders', currentUser.uid);
+    } else if (role === USER_ROLES.APPLICANT) {
+      const profile = await getFirestoreDoc('applicants', currentUser.uid);
       setUserProfile(profile);
     }
   };
@@ -102,13 +102,13 @@ export const AuthProvider = ({ children }) => {
     loading,
     isAuthenticated: Boolean(currentUser),
     isEmployer: role === USER_ROLES.EMPLOYER,
-    isJobFinder: role === USER_ROLES.JOB_FINDER,
+    isApplicant: role === USER_ROLES.APPLICANT,
     isAuthPopupOpen,
     openAuthPopup,
     closeAuthPopup,
     login,
     registerEmployer,
-    registerJobFinder,
+    registerApplicant,
     logout,
     refreshProfile
   };
