@@ -46,13 +46,6 @@ export const About = () => {
                   accessible opportunities, structured applications and a simple digital experience.
                 </p>
               </div>
-
-              <div className="about-replay-trigger">
-                <button onClick={replayCurtain} className="btn btn-outline btn-sm">
-                  <Sparkles size={14} />
-                  <span>Replay Curtain Reveal</span>
-                </button>
-              </div>
             </div>
           </div>
         </div>
@@ -90,17 +83,6 @@ export const About = () => {
                 committed to fair stipends, workplace dignity, and mentorship.
               </p>
             </div>
-
-            <div className="card pillar-card">
-              <div className="pillar-icon">
-                <Award size={32} />
-              </div>
-              <h3 className="pillar-title">The Four-Way Test</h3>
-              <p className="pillar-desc">
-                Guiding every transaction by: Is it the TRUTH? Is it FAIR to all concerned? Will it build GOODWILL and
-                BETTER FRIENDSHIPS? Will it be BENEFICIAL to all concerned?
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -126,10 +108,6 @@ export const About = () => {
                 <div className="district-feature-item">
                   <CheckCircle2 size={18} className="feature-check" />
                   <span>Strict data privacy and candidate resume security</span>
-                </div>
-                <div className="district-feature-item">
-                  <CheckCircle2 size={18} className="feature-check" />
-                  <span>Real-time sync to verified district spreadsheets</span>
                 </div>
               </div>
 
