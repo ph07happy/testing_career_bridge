@@ -43,25 +43,9 @@ export const ApplicantSettings = () => {
           </button>
         </div>
 
-        <div className="card">
-          <h3 style={{ fontSize: '1.15rem', color: 'var(--primary-dark-blue)', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <FileSpreadsheet size={18} />
-            <span>District Google Sheets Record</span>
-          </h3>
-          <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>
-            Your submitted applications are synced to the official Rotaract District 3011 Candidate Google Sheet:
-          </p>
-          <code style={{ display: 'block', padding: '0.6rem 0.85rem', backgroundColor: '#f1f5f9', borderRadius: 'var(--radius-sm)', fontSize: '0.82rem', marginBottom: '1rem', wordBreak: 'break-all' }}>
-            Sheet ID: 1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA
-          </code>
-          <p style={{ fontSize: '0.82rem', color: 'var(--color-text-light)' }}>
-            Passwords and private authentication tokens are strictly excluded from all spreadsheet synchronization.
-          </p>
-        </div>
-
         <DeleteAccountSection
           roleLabel="Applicant"
-          spaceSummary="Permanently deletes your candidate profile, submitted applications, all uploaded resumes, your profile picture, and your storage folder to free up space."
+          spaceSummary="It will permanently deletes your candidate profile, and submitted applications."
         />
       </div>
     </div>

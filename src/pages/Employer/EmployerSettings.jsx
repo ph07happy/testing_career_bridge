@@ -43,25 +43,9 @@ export const EmployerSettings = () => {
           </button>
         </div>
 
-        <div className="card">
-          <h3 style={{ fontSize: '1.15rem', color: 'var(--primary-dark-blue)', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Shield size={18} />
-            <span>District Security &amp; Sheets Sync</span>
-          </h3>
-          <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>
-            Your posted opportunities are mirrored directly into the official Rotaract District 3011 Employer Google Sheet:
-          </p>
-          <code style={{ display: 'block', padding: '0.6rem 0.85rem', backgroundColor: '#f1f5f9', borderRadius: 'var(--radius-sm)', fontSize: '0.82rem', marginBottom: '1rem', wordBreak: 'break-all' }}>
-            Sheet ID: 1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec
-          </code>
-          <p style={{ fontSize: '0.82rem', color: 'var(--color-text-light)' }}>
-            All operations are executed via secure Google Apps Script without exposing any Google service credentials.
-          </p>
-        </div>
-
         <DeleteAccountSection
           roleLabel="Employer"
-          spaceSummary="Permanently deletes your company profile, posted jobs, associated application records, uploaded profile picture, and your storage folder to free up space."
+          spaceSummary="Permanently deletes your company profile, posted jobs and associated application records."
         />
       </div>
     </div>
