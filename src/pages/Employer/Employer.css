@@ -55,15 +55,15 @@
 /* Metric Cards */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1.15rem;
 }
 
 .stat-metric-card {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
-  padding: 1.35rem;
+  gap: 0.95rem;
+  padding: 1.25rem 1.2rem;
   border: 1px solid var(--color-border);
   transition: all var(--transition-normal);
 }
@@ -104,6 +104,7 @@
 .metric-details {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .metric-number {
@@ -114,10 +115,11 @@
 }
 
 .metric-title {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: var(--font-weight-medium);
   color: var(--color-text-light);
   margin-top: 0.25rem;
+  white-space: nowrap;
 }
 
 /* Compact section in dashboard */

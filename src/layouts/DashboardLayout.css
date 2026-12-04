@@ -6,8 +6,10 @@
 
 .dashboard-main-container {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 288px 1fr;
   gap: 2rem;
+  max-width: min(1480px, 96vw);
+  width: 100%;
   padding-top: 2rem;
   padding-bottom: 3.5rem;
   flex: 1;
@@ -89,6 +91,11 @@
   cursor: pointer;
   text-align: left;
   width: 100%;
+  white-space: nowrap;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
 }
 
 .sidebar-link:hover {
