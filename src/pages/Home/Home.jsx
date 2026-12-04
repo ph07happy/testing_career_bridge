@@ -102,7 +102,7 @@ export const Home = () => {
       // Celebration effect
       try {
         confetti({ particleCount: 75, spread: 60, origin: { y: 0.7 } });
-      } catch {}
+      } catch { }
 
       toast.success(`Application submitted successfully for ${selectedJobForApply.jobProfile}!`);
       setSelectedJobForApply(null);
@@ -274,13 +274,6 @@ export const Home = () => {
                     <span>Learn More About District 3011</span>
                     <ArrowRight size={16} />
                   </Link>
-                  <button
-                    onClick={triggerCurtainAnimation}
-                    className="btn btn-outline btn-sm"
-                    title="Replay reveal animation"
-                  >
-                    <span>Replay Animation</span>
-                  </button>
                 </div>
               </div>
 
@@ -291,7 +284,7 @@ export const Home = () => {
                   </div>
                   <div>
                     <h5>Verified Employers</h5>
-                    <p>Every firm and posting is aligned with Rotary's Four-Way Test and vetted for student safety.</p>
+                    <p>Partnering only with credible organisations committed to ethical hiring and student welfare.</p>
                   </div>
                 </div>
 
