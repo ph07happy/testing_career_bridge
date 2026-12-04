@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import RotaryWheel from '../../components/RotaryWheel/RotaryWheel';
 import rotaractLogo from '../../assets/rotaract3011.png';
 import { ROTARACT_DISTRICT_URL } from '../../utils/constants';
@@ -6,21 +6,8 @@ import { ShieldCheck, HeartHandshake, Award, Sparkles, CheckCircle2, ArrowRight 
 import './About.css';
 
 export const About = () => {
-  const [curtainActive, setCurtainActive] = useState(true);
-
-  useEffect(() => {
-    // Automatically trigger curtain reveal on page mount
-    const timer = setTimeout(() => {
-      setCurtainActive(false);
-    }, 1100);
-    return () => clearTimeout(timer);
-  }, []);
-
   const replayCurtain = () => {
-    setCurtainActive(true);
-    setTimeout(() => {
-      setCurtainActive(false);
-    }, 1100);
+    window.dispatchEvent(new CustomEvent('cb-replay-curtain'));
   };
 
   return (
@@ -37,19 +24,10 @@ export const About = () => {
         </div>
       </section>
 
-      {/* Main Narrative with Vertical Curtain Animation (Section 42) */}
+      {/* Main Narrative */}
       <section className="about-curtain-container-section">
         <div className="container">
-          <div className="curtain-container card about-card-curtain">
-            {/* Staggered Vertical Curtain Overlay */}
-            <div className="curtain-overlay-grid" aria-hidden="true">
-              <div className={`curtain-bar ${curtainActive ? 'active' : ''}`} />
-              <div className={`curtain-bar ${curtainActive ? 'active' : ''}`} />
-              <div className={`curtain-bar ${curtainActive ? 'active' : ''}`} />
-              <div className={`curtain-bar ${curtainActive ? 'active' : ''}`} />
-              <div className={`curtain-bar ${curtainActive ? 'active' : ''}`} />
-            </div>
-
+          <div className="card about-card-curtain">
             <div className="about-core-body">
               <div className="about-logo-heading">
                 <img src={rotaractLogo} alt="Rotaract District 3011" className="about-rotaract-logo" />

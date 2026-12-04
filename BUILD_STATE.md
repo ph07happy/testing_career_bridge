@@ -54,22 +54,22 @@ Overall State: [x] COMPLETED
 - **Environment Audit**: [x] COMPLETED (Node v26.13.0, npm 11.20.0, Git 2.56.0, Firebase CLI 15.36.0)
 - **Git Status**: [x] Initialized with atomic milestone commits
 - **GitHub Status**: [x] Pushed and tracked to remote origin (https://github.com/ph07happy/testing_career_bridge.git on branch `main`). Verified live.
-- **Firebase Configuration Status**: [x] Configured with `.env.example`, `firebase.json`, `firestore.rules`, `storage.rules`, `firestore.indexes.json`
+- **Firebase Configuration Status**: [x] Linked to Firebase project `career-bridge-94f35` (`.firebaserc`, `.env`, `firebase.json`, `firestore.rules`, `storage.rules`, `firestore.indexes.json`) with `/__/firebase/init.json` CI runtime fallback.
 - **Authentication Status**: [x] Dual-role (Employer & Job Finder), password validation regex, show/hide toggle, password reset
 - **Google Sheets Status**: [x] Connected to Employer Sheet (`1oaoTZ-ppfkUBYFUhFePBZBHxk8wdmAp4QBUBTrCAwec`) & Job Finder Sheet (`1yAf6CAIDwME5ziiE1VMzkQo1J2HB8rWrMGCbf894gnA`) via Google Apps Script Web App
 - **Email Status**: [x] Configured with free Google Apps Script MailApp / EmailJS dispatcher
 - **Security Status**: [x] Strict Firestore/Storage rules, XSS sanitization, duplicate application prevention, zero secrets in frontend
 - **Testing Status**: [x] End-to-end verification performed, build passed without warnings
-- **Deployment Status**: [x] Production build compiled to `dist/`, Firebase Hosting configuration complete
+- **Deployment Status**: [x] Deployed to Firebase Hosting (`https://career-bridge-94f35.web.app`), Firestore rules & indexes live; GitHub Actions workflows configured for auto-deploy on push to `main`.
 
 ---
 
 ## 4. Completed Tasks
 - Audited development environment and verified tooling.
 - Initialized Vite + React project with standard directory structure.
-- Implemented District 3011 brand styling (`#086288`, `#4D8DBA`, `#97D7FF`, `#46FEFC`) and Poppins font.
-- Implemented **24-second continuous Rotary Wheel rotation** (`animation: rotaryWheelSpin 24s linear infinite`, center center).
-- Created About section vertical staggered curtain reveal animation (100-300ms stagger) and logo transition overlay.
+- Implemented District 3011 brand styling (`#086288`, `#4D8DBA`, `#97D7FF`, `#46FEFC`) and Poppins font, with a deep-blue gradient page canvas so white Rotary/Rotaract assets remain clearly visible.
+- Implemented `SideRotaryWheel` on the left viewport edge (~60% visible) matching `rotaract3011.org`'s `3 deg/s` idle rotation + `0.075 deg/px` scroll-linked rotation with `exp(-14 * dt)` exponential smoothing, smoothstep scale/tuck (`0..1000px`), and removed the previous 24s CSS rotation segment.
+- Implemented `PageCurtain` full-webpage 5-strip vertical curtain reveal (`1.4s cubic-bezier(0.85, 0, 0.15, 1)`, `0.12s` stagger).
 - Built Employer registration, dashboard, job posting, job management, applications review, and CSV export.
 - Built Job Finder registration, profile (education history), multi-resume management (up to 4 resumes), job browsing, and application flow.
 - Configured 8-hour recent openings algorithm and display widget.

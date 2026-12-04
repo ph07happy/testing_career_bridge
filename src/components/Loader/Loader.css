@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(8, 98, 136, 0.92);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -27,7 +27,7 @@
 
 .loader-text {
   font-size: 0.95rem;
-  color: var(--primary-dark-blue);
+  color: var(--color-white);
   font-weight: var(--font-weight-medium);
   letter-spacing: -0.01em;
 }

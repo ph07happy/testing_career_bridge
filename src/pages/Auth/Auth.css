@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   min-height: calc(100vh - var(--header-height) - 150px);
-  background: linear-gradient(180deg, #f0f7fb 0%, var(--color-bg) 100%);
+  background: transparent;
 }
 
 .auth-centered-container {

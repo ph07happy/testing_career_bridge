@@ -21,7 +21,8 @@ html {
 
 body {
   font-family: var(--font-family);
-  background-color: var(--color-bg);
+  background: linear-gradient(145deg, #064b69 0%, #086288 45%, #2a7ea6 82%, #4D8DBA 100%);
+  background-attachment: fixed;
   color: var(--color-text-main);
   line-height: 1.6;
   min-height: 100vh;
@@ -33,6 +34,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  position: relative;
 }
 
 /* Accessible focus styling */
@@ -74,6 +76,8 @@ select {
   margin-right: auto;
   padding-left: var(--container-padding);
   padding-right: var(--container-padding);
+  position: relative;
+  z-index: 2;
 }
 
 /* ==========================================================================
@@ -131,12 +135,24 @@ select {
 }
 
 .btn-outline {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  border-color: var(--light-blue);
+}
+
+.btn-outline:hover {
+  background-color: rgba(151, 215, 255, 0.22);
+  border-color: var(--accent-cyan);
+  color: var(--color-white);
+}
+
+.card .btn-outline {
   background-color: transparent;
   color: var(--primary-dark-blue);
   border-color: var(--primary-dark-blue);
 }
 
-.btn-outline:hover {
+.card .btn-outline:hover {
   background-color: var(--light-blue-bg);
   border-color: var(--primary-dark-blue);
   color: var(--primary-dark-blue);
@@ -320,13 +336,21 @@ select {
 .section-title {
   font-size: 2rem;
   font-weight: var(--font-weight-bold);
-  color: var(--primary-dark-blue);
+  color: var(--color-white);
   margin-bottom: 0.5rem;
   letter-spacing: -0.02em;
 }
 
 .section-subtitle {
   font-size: 1.1rem;
-  color: var(--color-text-muted);
+  color: #dbeffe;
   max-width: 650px;
+}
+
+.card .section-title {
+  color: var(--primary-dark-blue);
+}
+
+.card .section-subtitle {
+  color: var(--color-text-muted);
 }

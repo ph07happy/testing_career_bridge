@@ -28,7 +28,6 @@ export const Home = () => {
   const [recentEightHourJobs, setRecentEightHourJobs] = useState([]);
   const [featuredJobs, setFeaturedJobs] = useState([]);
   const [loadingJobs, setLoadingJobs] = useState(true);
-  const [curtainActive, setCurtainActive] = useState(false);
 
   // Application Modal state
   const [selectedJobForApply, setSelectedJobForApply] = useState(null);
@@ -57,10 +56,7 @@ export const Home = () => {
   }, []);
 
   const triggerCurtainAnimation = () => {
-    setCurtainActive(true);
-    setTimeout(() => {
-      setCurtainActive(false);
-    }, 1200);
+    window.dispatchEvent(new CustomEvent('cb-replay-curtain'));
   };
 
   const handleApplyClick = (job) => {
@@ -256,19 +252,10 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* About Section with Staggered Vertical Curtain Animation (Section 42) */}
+      {/* About Section */}
       <section className="about-curtain-section">
         <div className="container">
-          <div className="curtain-container card">
-            {/* Curtain vertical bars overlay */}
-            <div className="curtain-overlay-grid" aria-hidden="true">
-              <div className={`curtain-bar ${curtainActive ? 'active' : ''}`} />
-              <div className={`curtain-bar ${curtainActive ? 'active' : ''}`} />
-              <div className={`curtain-bar ${curtainActive ? 'active' : ''}`} />
-              <div className={`curtain-bar ${curtainActive ? 'active' : ''}`} />
-              <div className={`curtain-bar ${curtainActive ? 'active' : ''}`} />
-            </div>
-
+          <div className="card">
             <div className="curtain-content-wrapper">
               <div className="curtain-text-col">
                 <div className="section-eyebrow">

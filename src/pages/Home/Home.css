@@ -8,7 +8,7 @@
 /* Hero Section */
 .hero-section {
   padding: 4rem 0 2rem 0;
-  background: linear-gradient(180deg, #f0f8ff 0%, #ffffff 100%);
+  background: transparent;
   position: relative;
   overflow: hidden;
 }
@@ -30,34 +30,35 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  background-color: var(--light-blue-bg);
-  border: 1px solid var(--light-blue);
-  color: var(--primary-dark-blue);
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(151, 215, 255, 0.45);
+  color: var(--color-white);
   padding: 0.35rem 0.95rem;
   border-radius: var(--radius-full);
   font-size: 0.85rem;
   font-weight: var(--font-weight-semibold);
   width: fit-content;
+  backdrop-filter: blur(6px);
 }
 
 .hero-title {
   font-size: 3.25rem;
   font-weight: var(--font-weight-bold);
   line-height: 1.15;
-  color: var(--primary-dark-blue);
+  color: var(--color-white);
   letter-spacing: -0.025em;
 }
 
 .hero-title-accent {
-  color: var(--secondary-blue);
-  background: linear-gradient(120deg, var(--primary-dark-blue), var(--secondary-blue));
+  color: var(--accent-cyan);
+  background: linear-gradient(120deg, var(--light-blue), var(--accent-cyan));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .hero-description {
   font-size: 1.1rem;
-  color: var(--color-text-muted);
+  color: #e2f1fa;
   line-height: 1.65;
   max-width: 600px;
 }
@@ -69,12 +70,26 @@
   margin-top: 0.5rem;
 }
 
+.hero-buttons .btn-primary {
+  background-color: var(--accent-cyan);
+  color: var(--primary-dark-blue);
+  border-color: var(--accent-cyan);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hero-buttons .btn-primary:hover {
+  background-color: var(--accent-cyan-hover);
+  border-color: var(--accent-cyan-hover);
+  color: var(--primary-dark-blue);
+  box-shadow: var(--shadow-glow);
+}
+
 .hero-stats-row {
   display: flex;
   align-items: center;
   gap: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid rgba(151, 215, 255, 0.3);
   margin-top: 1rem;
 }
 
@@ -86,18 +101,18 @@
 .stat-number {
   font-size: 1.15rem;
   font-weight: var(--font-weight-bold);
-  color: var(--primary-dark-blue);
+  color: var(--accent-cyan);
 }
 
 .stat-label {
   font-size: 0.78rem;
-  color: var(--color-text-light);
+  color: #cbd5e1;
 }
 
 .stat-divider {
   width: 1px;
   height: 32px;
-  background-color: var(--color-border);
+  background-color: rgba(151, 215, 255, 0.3);
 }
 
 .hero-visual {
@@ -173,9 +188,13 @@
   gap: 0.4rem;
   font-size: 0.82rem;
   font-weight: var(--font-weight-semibold);
-  color: var(--secondary-blue);
+  color: var(--accent-cyan);
   text-transform: uppercase;
   margin-bottom: 0.35rem;
+}
+
+.card .section-eyebrow {
+  color: var(--secondary-blue);
 }
 
 .view-all-link {
@@ -184,12 +203,17 @@
   gap: 0.4rem;
   font-size: 0.92rem;
   font-weight: var(--font-weight-semibold);
-  color: var(--primary-dark-blue);
+  color: var(--light-blue);
 }
 
 .view-all-link:hover {
-  color: var(--primary-hover);
+  color: var(--accent-cyan);
   text-decoration: underline;
+}
+
+.home-jobs-skeleton {
+  color: #e2f1fa;
+  font-size: 0.95rem;
 }
 
 /* 8 Hours Recent Section */

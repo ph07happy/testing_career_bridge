@@ -7,7 +7,7 @@
 
 .jobs-header-section {
   padding: 3rem 0 1.5rem 0;
-  background: linear-gradient(180deg, var(--light-blue-bg) 0%, #ffffff 100%);
+  background: transparent;
 }
 
 .jobs-controls-card {
@@ -74,7 +74,7 @@
 
 .jobs-count-banner {
   font-size: 0.9rem;
-  color: var(--color-text-muted);
+  color: #e2f1fa;
   margin-bottom: 1.25rem;
 }
 
@@ -88,7 +88,7 @@
 
 .pagination-page-info {
   font-size: 0.9rem;
-  color: var(--color-text-muted);
+  color: #e2f1fa;
 }
 
 .no-jobs-found {

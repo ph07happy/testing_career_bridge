@@ -7,7 +7,7 @@
 
 .contact-hero-section {
   padding: 3.5rem 0 2rem 0;
-  background: linear-gradient(180deg, #edf6fc 0%, #ffffff 100%);
+  background: transparent;
   text-align: center;
 }
 
@@ -21,7 +21,7 @@
 .contact-hero-tag {
   font-size: 0.82rem;
   font-weight: var(--font-weight-semibold);
-  color: var(--secondary-blue);
+  color: var(--accent-cyan);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -29,13 +29,13 @@
 .contact-hero-title {
   font-size: 2.5rem;
   font-weight: var(--font-weight-bold);
-  color: var(--primary-dark-blue);
+  color: var(--color-white);
   letter-spacing: -0.02em;
 }
 
 .contact-hero-subtitle {
   font-size: 1.05rem;
-  color: var(--color-text-muted);
+  color: #e2f1fa;
   max-width: 620px;
   line-height: 1.6;
 }

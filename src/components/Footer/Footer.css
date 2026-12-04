@@ -4,6 +4,8 @@
   padding: 3rem 0 1.5rem 0;
   margin-top: auto;
   border-top: 3px solid var(--secondary-blue);
+  position: relative;
+  z-index: 2;
 }
 
 .footer-container {

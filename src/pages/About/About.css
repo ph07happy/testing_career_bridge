@@ -7,7 +7,7 @@
 
 .about-hero-section {
   padding: 4rem 0 2.5rem 0;
-  background: linear-gradient(180deg, #eef7fc 0%, #ffffff 100%);
+  background: transparent;
   text-align: center;
 }
 
@@ -25,7 +25,7 @@
 .about-hero-tag {
   font-size: 0.85rem;
   font-weight: var(--font-weight-semibold);
-  color: var(--secondary-blue);
+  color: var(--accent-cyan);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -33,13 +33,13 @@
 .about-hero-title {
   font-size: 2.75rem;
   font-weight: var(--font-weight-bold);
-  color: var(--primary-dark-blue);
+  color: var(--color-white);
   letter-spacing: -0.02em;
 }
 
 .about-hero-subtitle {
   font-size: 1.1rem;
-  color: var(--color-text-muted);
+  color: #e2f1fa;
   max-width: 680px;
   line-height: 1.6;
 }
@@ -66,6 +66,9 @@
   height: 60px;
   width: auto;
   object-fit: contain;
+  background-color: var(--primary-dark-blue);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
 }
 
 .about-badge {

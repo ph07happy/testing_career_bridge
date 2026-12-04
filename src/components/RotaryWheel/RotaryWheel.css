@@ -7,26 +7,16 @@
   user-select: none;
 }
 
+.card .rotary-wheel-wrapper,
+.auth-popup-card .rotary-wheel-wrapper {
+  background-color: var(--primary-dark-blue);
+  border-radius: var(--radius-full);
+  padding: 5px;
+  box-sizing: content-box;
+  box-shadow: var(--shadow-sm);
+}
+
 .rotary-wheel-img {
   display: block;
   object-fit: contain;
-  /* Rotation parameters strictly per specification */
-  transform-origin: center center;
-  animation: rotaryWheelSpin 24s linear infinite;
-  will-change: transform;
-}
-
-@keyframes rotaryWheelSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rotary-wheel-img {
-    animation: none !important;
-  }
 }

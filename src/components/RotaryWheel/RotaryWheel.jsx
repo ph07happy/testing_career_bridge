@@ -3,12 +3,9 @@ import rotaryWheelImg from '../../assets/rotary_wheel.png';
 import './RotaryWheel.css';
 
 /**
- * Rotary Wheel Branding Component
- * Requirements:
- * - 24 seconds per complete 360° rotation (rotaryWheelSpin 24s linear infinite)
- * - transform-origin: center center
- * - Subtle, slow Rotary branding (NOT a fast loading spinner)
- * - Respects prefers-reduced-motion
+ * Inline Rotary Wheel Branding Asset
+ * Used as static District 3011 badge inside headers, footers, and cards.
+ * Ambient scroll-linked rotation is handled by SideRotaryWheel.
  */
 export const RotaryWheel = ({ size = 48, className = '', alt = 'Rotary Wheel' }) => {
   return (
@@ -20,7 +17,7 @@ export const RotaryWheel = ({ size = 48, className = '', alt = 'Rotary Wheel' })
       <img
         src={rotaryWheelImg}
         alt={alt}
-        className="rotary-wheel-img rotary-wheel-spin"
+        className="rotary-wheel-img"
         style={{ width: size, height: size }}
         loading="lazy"
       />

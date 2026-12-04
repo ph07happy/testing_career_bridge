@@ -4,6 +4,8 @@ import PublicLayout from './layouts/PublicLayout';
 import DashboardLayout from './layouts/DashboardLayout';
 import AuthLayout from './layouts/AuthLayout';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
+import SideRotaryWheel from './components/SideRotaryWheel/SideRotaryWheel';
+import PageCurtain from './components/PageCurtain/PageCurtain';
 import { USER_ROLES } from './utils/constants';
 
 // Pages
@@ -33,7 +35,10 @@ import JobFinderSettings from './pages/JobFinder/JobFinderSettings';
 
 export const App = () => {
   return (
-    <Routes>
+    <>
+      <PageCurtain />
+      <SideRotaryWheel />
+      <Routes>
       {/* 1. Public Facing Pages */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
@@ -90,7 +95,8 @@ export const App = () => {
       <Route element={<PublicLayout />}>
         <Route path="*" element={<NotFound />} />
       </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 };
 
