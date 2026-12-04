@@ -4,13 +4,23 @@ import useAuth from '../../hooks/useAuth';
 import RotaryWheel from '../RotaryWheel/RotaryWheel';
 import rotaractLogo from '../../assets/rotaract3011.png';
 import { ROTARACT_DISTRICT_URL } from '../../utils/constants';
-import { Menu, X, User, LogOut, Briefcase, PlusCircle, LayoutDashboard } from 'lucide-react';
+import { Menu, X, User, LogOut, Briefcase, PlusCircle, LayoutDashboard, Clock } from 'lucide-react';
 import './Navbar.css';
 
+const formatSessionTimer = (totalSeconds) => {
+  if (totalSeconds === null || totalSeconds === undefined) return null;
+  const hrs = Math.floor(totalSeconds / 3600);
+  const mins = Math.floor((totalSeconds % 3600) / 60);
+  const secs = totalSeconds % 60;
+  return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+};
+
 export const Navbar = () => {
-  const { isAuthenticated, isEmployer, isApplicant, logout, openAuthPopup, currentUser } = useAuth();
+  const { isAuthenticated, isEmployer, isApplicant, logout, openAuthPopup, sessionRemainingSeconds } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+
+  const formattedTimer = formatSessionTimer(sessionRemainingSeconds);
 
   const handleLogout = async () => {
     try {
@@ -43,7 +53,7 @@ export const Navbar = () => {
             Home
           </NavLink>
           <NavLink to="/jobs" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-            Jobs & Opportunities
+            Jobs &amp; Opportunities
           </NavLink>
           <NavLink to="/about" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             About
@@ -66,6 +76,16 @@ export const Navbar = () => {
         <div className="nav-desktop-auth">
           {isAuthenticated ? (
             <div className="nav-user-actions">
+              {formattedTimer && (
+                <div
+                  className="nav-session-timer"
+                  title="Your login session ends automatically after 24 hours"
+                  aria-label={`Session time remaining ${formattedTimer}`}
+                >
+                  <Clock size={14} />
+                  <span>{formattedTimer}</span>
+                </div>
+              )}
               {isEmployer && (
                 <>
                   <Link to="/employer/dashboard" className="btn btn-outline btn-sm">
@@ -125,7 +145,7 @@ export const Navbar = () => {
             Home
           </NavLink>
           <NavLink to="/jobs" className="mobile-nav-link" onClick={closeMobile}>
-            Jobs & Opportunities
+            Jobs &amp; Opportunities
           </NavLink>
           <NavLink to="/about" className="mobile-nav-link" onClick={closeMobile}>
             About
@@ -145,6 +165,12 @@ export const Navbar = () => {
           <div className="mobile-auth-actions">
             {isAuthenticated ? (
               <>
+                {formattedTimer && (
+                  <div className="mobile-session-timer">
+                    <Clock size={15} />
+                    <span>Session expires in: <strong>{formattedTimer}</strong></span>
+                  </div>
+                )}
                 {isEmployer ? (
                   <>
                     <Link to="/employer/dashboard" className="btn btn-outline w-full" onClick={closeMobile}>

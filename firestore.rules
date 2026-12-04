@@ -25,7 +25,7 @@ service cloud.firestore {
     }
 
     function isUserApplicant() {
-      return hasUserRecord() && getUserRole() == 'applicant';
+      return hasUserRecord() && (getUserRole() == 'applicant' || getUserRole() == 'jobFinder');
     }
 
     // 1. Users Base Collection (Account Role Mapping)
@@ -37,7 +37,8 @@ service cloud.firestore {
                         request.resource.data.role == 'applicant');
       allow update: if isOwner(userId) &&
                        request.resource.data.uid == resource.data.uid &&
-                       request.resource.data.role == resource.data.role; // Prevent role escalation
+                       (request.resource.data.role == resource.data.role ||
+                        (resource.data.role == 'jobFinder' && request.resource.data.role == 'applicant')); // Allow legacy role migration only
       allow delete: if false;
     }
 

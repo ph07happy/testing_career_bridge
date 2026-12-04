@@ -133,11 +133,17 @@ export const authService = {
 
     // Fetch user role from 'users' collection
     let userDoc = await getFirestoreDoc('users', user.uid);
-    let role = userDoc?.role;
+    let role = userDoc?.role === 'jobFinder' ? USER_ROLES.APPLICANT : userDoc?.role;
 
-    // Fallback if userDoc not initialized (e.g. initial demo)
+    // Migrate legacy role if needed
+    if (userDoc?.role === 'jobFinder') {
+      try {
+        await setFirestoreDoc('users', user.uid, { role: USER_ROLES.APPLICANT });
+      } catch {}
+    }
+
+    // Fallback if userDoc not initialized (e.g. account existed before Firestore setup)
     if (!role) {
-      // Check employers
       const empDoc = await getFirestoreDoc('employers', user.uid);
       if (empDoc) {
         role = USER_ROLES.EMPLOYER;
@@ -148,7 +154,8 @@ export const authService = {
         uid: user.uid,
         email: user.email,
         role,
-        displayName: user.displayName || user.email.split('@')[0]
+        displayName: user.displayName || user.email.split('@')[0],
+        createdAt: new Date().toISOString()
       });
     }
 
@@ -158,9 +165,86 @@ export const authService = {
       profile = await getFirestoreDoc('employers', user.uid);
     } else {
       profile = await getFirestoreDoc('applicants', user.uid);
+      if (!profile) {
+        profile = {
+          uid: user.uid,
+          name: user.displayName || user.email.split('@')[0],
+          mobile: '',
+          email: user.email,
+          skills: [],
+          portfolioUrl: '',
+          linkedInUrl: '',
+          resumes: [],
+          secondaryPassingYear: '',
+          seniorSecondaryPassingYear: '',
+          graduationPassingYear: '',
+          graduationCourse: '',
+          totalApplications: 0,
+          createdAt: new Date().toISOString()
+        };
+        await setFirestoreDoc('applicants', user.uid, profile);
+      }
     }
 
     return { user, role, profile };
+  },
+
+  /**
+   * Completes missing Firestore role/profile setup for an already-authenticated user
+   */
+  async completeAccountSetup(user, chosenRole = USER_ROLES.APPLICANT) {
+    if (!user?.uid) throw new Error('You must be signed in first.');
+    const safeRole = chosenRole === USER_ROLES.EMPLOYER ? USER_ROLES.EMPLOYER : USER_ROLES.APPLICANT;
+    const displayName = sanitizeInput(user.displayName || user.email?.split('@')[0] || 'User');
+
+    await setFirestoreDoc('users', user.uid, {
+      uid: user.uid,
+      email: (user.email || '').toLowerCase(),
+      role: safeRole,
+      displayName,
+      createdAt: new Date().toISOString()
+    });
+
+    if (safeRole === USER_ROLES.EMPLOYER) {
+      let profile = await getFirestoreDoc('employers', user.uid);
+      if (!profile) {
+        profile = {
+          uid: user.uid,
+          name: displayName,
+          firmName: '',
+          mobile: '',
+          email: (user.email || '').toLowerCase(),
+          linkedIn: '',
+          totalJobsPosted: 0,
+          activeJobs: 0,
+          createdAt: new Date().toISOString()
+        };
+        await setFirestoreDoc('employers', user.uid, profile);
+      }
+      return { role: safeRole, profile };
+    }
+
+    let profile = await getFirestoreDoc('applicants', user.uid);
+    if (!profile) {
+      profile = {
+        uid: user.uid,
+        name: displayName,
+        mobile: '',
+        email: (user.email || '').toLowerCase(),
+        skills: [],
+        portfolioUrl: '',
+        linkedInUrl: '',
+        resumes: [],
+        secondaryPassingYear: '',
+        seniorSecondaryPassingYear: '',
+        graduationPassingYear: '',
+        graduationCourse: '',
+        totalApplications: 0,
+        createdAt: new Date().toISOString()
+      };
+      await setFirestoreDoc('applicants', user.uid, profile);
+    }
+    return { role: safeRole, profile };
   },
 
   /**
